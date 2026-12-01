@@ -8,7 +8,7 @@ extends CharacterBody3D
 @onready var hit_part: Node3D = $_impact
 @onready var jump_part: Node3D = $d_jump
 @onready var neutral_attack: Area3D = $"male_body/Skinned Mesh 0/Neutral"
-
+@onready var clouds = $"male_body/Hit Cloud"
 const SPEED = 10.08
 const JUMP_VELOCITY = 18#Was 12
 const W_ATTACK_VEL = 23
@@ -64,6 +64,7 @@ var smash_charge = 1.0
 var total_damage = 0
 var flame_floor
 var flame_scale = 0.0;
+var lives = 3
 @export var flame_effect: PackedScene
 var blink_shader = null
 @export var thrown_sword_scene: PackedScene
@@ -464,14 +465,18 @@ func _physics_process(delta: float) -> void:
 		sword_hitbox.disabled = false
 	if stun > 0:
 		stun -=1
-	
+		if not clouds.emitting and not is_on_floor():
+			clouds.emitting = true
+	else:
+		if clouds.emitting:
+			clouds.emitting = false
 	if not(not is_on_floor() and not stun > 0 and not is_hanging) and (animations.current_animation == "Jump_air" or animations.current_animation == "Jump_Start" or animations.current_animation == "Backflip"):
 		print("changing")
 		
 		_on_animation_player_animation_finished("Jump_air")
 	elif (not is_on_floor() and not stun > 0 and not is_hanging and not attacking ) and (animations.current_animation != "Jump_Start" and animations.current_animation != "Backflip" and animations.current_animation != "Throw_Up"):
 		animations.play("Jump_air")
-	elif is_on_floor() and animations.current_animation != "Jump_Land" and animations.current_animation != "Spell_Simple_Exit" and animations.current_animation != "Spell_Simple_Enter" and animations.current_animation != "Spell_Simple_Idle" and "smash" not in animations.current_animation:
+	elif is_on_floor() and stun <= 0 and animations.current_animation != "Jump_Land" and animations.current_animation != "Spell_Simple_Exit" and animations.current_animation != "Spell_Simple_Enter" and animations.current_animation != "Spell_Simple_Idle" and "smash" not in animations.current_animation:
 		if not idle and not crouched and not attacking and not in_special and attack_type == "":
 			animations.play("Sprint")
 		elif idle and not crouched and not is_hanging and not attacking and not in_special:
@@ -498,32 +503,40 @@ func land():
 
 func on_hit( y_rot, base_damage, kb_mult, at):
 			iframes = 60
-			
+			kb_mult = 1.0
 			print(kb_mult, " ", at)
 			total_damage+=base_damage * d_scale
 			pivot.rotation_degrees.y = y_rot * -1
-
+		
 			if at == "up_b":
-				knockback = Vector3(0.0, 15.0,0.0)
+				knockback = Vector3(0.0, 1.0,0.0)
 			if at == "side_b":
-				knockback = kb_mult * Vector3(12.0, 1.0,0.0)
+				knockback = kb_mult * Vector3(1.0, 1.0,0.0)
 			if at == "neutral_b":
 				knockback = Vector3(0.0, 0.0,0.0)
 				iframes = 8
 			if at == "neutral_1" or at == "neutral_2":
 				iframes = 1
-				knockback = Vector3(2.0, 1.0,0.0)
+				knockback = Vector3(1.0, 1.0,0.0)
 			if at == "neutral_3":
 				iframes = 16
-				knockback = Vector3(12.0, 3.0,0.0)
+				knockback = Vector3(2.0, 1.0,0.0)
 			if at == "side_charge":
 				iframes = 16
-				knockback = Vector3(10 * kb_mult, 2.0 * kb_mult, 0.0)
+				knockback = kb_mult * Vector3(2 , 1.0 , 0.0)
 			if at == "up_charge":
 				iframes = 16
-				knockback = Vector3(1.0, 10 * kb_mult, 0.0)
+				knockback = kb_mult * Vector3(1.0, 2 , 0.0)
+			if at == "r_neutral_b":
+				iframes = 16
+				knockback = Vector3(1.0, 0.0, 0.0)
 			knockback.x *= sign(cos(deg_to_rad(y_rot))) 
 			#knockback = (total_damage / 50.0 )*Vector3(sign(cos(deg_to_rad(y_rot))) * base_knockback,1.0, 0.0)
+			
+			
+			
+			var knockback_s = (((total_damage / 100 + (total_damage * base_damage)/200) *.28) + 1.8) + kb_mult
+			knockback *= knockback_s
 			print(knockback)
 			if (abs(knockback.x) > 1.0):
 				animations.play("Hit_Knockback")
@@ -534,12 +547,14 @@ func on_hit( y_rot, base_damage, kb_mult, at):
 			for child in hit_part.get_children():
 				print(child)
 				child.restart()
+			print(animations.current_animation)
 			stun = 20
 func respawn(pos):
 	print("so we respawining")
 	position = Vector3(0.0, pos.y, 0.0)
 	velocity = Vector3.ZERO
 	total_damage = 0
+	lives-=1
 	pass
 	
 func _on_sword_box_body_exited(body: Node3D) -> void:
@@ -576,7 +591,7 @@ func _on_flamme_attack_connect(target, y_rot, base_damage, base_knockback, at) -
 
 
 func on_enemy_attack_connect(target, y_rot, base_damage, base_knockback, at) -> void:
-	print(iframes)
+	print(iframes, at)
 	if target==name:
 		if not is_shield and iframes <= 0:
 			on_hit(y_rot, base_damage, base_knockback, at)

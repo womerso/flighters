@@ -6,9 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://bx8q2jftkp785" path="res://boundary.tscn" id="4_n6hdu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4r3aq"]
-sky_top_color = Color(5.390644e-06, 0.7456088, 0.92727494, 1)
-sky_horizon_color = Color(0.8092166, 0.877235, 1, 1)
+sky_horizon_color = Color(0.38431373, 0.45490196, 0.54901963, 1)
 sky_curve = 0.06759372
+ground_bottom_color = Color(0.38431373, 0.45490196, 0.54901963, 1)
+ground_horizon_color = Color(0.38431373, 0.45490196, 0.54901963, 1)
 sun_curve = 0.21213196
 energy_multiplier = 0.5
 
@@ -36,7 +37,7 @@ p2 = NodePath("../Rocktop")
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.00730896, 9.872727, 0.025032043)
 collision_layer = 2
 collision_mask = 5
-player_id = 1
+player_id = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=59120679]
 environment = SubResource("Environment_nh15l")
@@ -69,7 +70,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.047309, -62.379677, 0.0250
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4.9009695, 9.865727, 0)
 collision_layer = 2
 collision_mask = 5
-player_id = 2
+player_id = 1
 
 [connection signal="plane_entered" from="overlay" to="Flamme" method="_on_overlay_plane_entered"]
 [connection signal="plane_entered" from="overlay" to="Rocktop" method="_on_overlay_plane_entered"]

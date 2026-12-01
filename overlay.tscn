@@ -23,7 +23,7 @@ shape = SubResource("BoxShape3D_nh15l")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6503215, 4.294882, 14.146696)
 pixel_size = 0.01
 text = "0.0%
-"
+ooo"
 font_size = 64
 
 [node name="p2_health" type="Label3D" parent="." unique_id=1158430554]

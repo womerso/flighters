@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Flighters"
-run/main_scene="uid://br22q8tl7g631"
+run/main_scene="uid://b4acg2ut3fwwg"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -16,8 +16,14 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	#position.y = move_toward(position.y, 100, SPEED * delta)
-	p1_health.text = "%.2f %%" % p1.total_damage
-	p2_health.text = "%.2f %%" % p2.total_damage
+	var p1_stock = "" 
+	for i in range(p1.lives):
+		p1_stock += "o"
+	var p2_stock = "" 
+	for i in range(p2.lives):
+		p2_stock += "o"
+	p1_health.text = "%.2f %%\n%s" % [p1.total_damage , p1_stock]
+	p2_health.text = "%.2f %%\n%s" % [p2.total_damage , p2_stock]
 	pass
 
 
