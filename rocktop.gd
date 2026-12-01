@@ -509,6 +509,7 @@ func _on_sword_box_body_exited(body: Node3D) -> void:
 			
 		if attack_type == "side_charge" or attack_type == "up_charge":
 			side_kb = smash_charge
+			print(side_kb)
 			base_damage = 10 * side_kb
 		attack_connect.emit(body.name,pivot.rotation_degrees.y, base_damage, side_kb, attack_type)
 	pass # Replace with function body.

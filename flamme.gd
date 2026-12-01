@@ -123,7 +123,6 @@ func _physics_process(delta: float) -> void:
 			animations.seek(0.6, true)
 			velocity.y = JUMP_VELOCITY * .85 # Shortened Double Jump
 			for child in jump_part.get_children():
-				print(child)
 				child.restart()
 		else:
 			velocity.y = JUMP_VELOCITY
@@ -494,7 +493,11 @@ func _physics_process(delta: float) -> void:
 		flame_particle.emitting = false
 	if "charge" not in attack_type:
 		skin.material_overlay = null
+	if iframes > 0:
+		print(iframes)
+
 func land():
+	
 	print("land")
 	landing_lag = 15
 	attack_type = ""
@@ -516,10 +519,10 @@ func on_hit( y_rot, base_damage, kb_mult, at):
 				knockback = Vector3(0.0, 0.0,0.0)
 				iframes = 8
 			if at == "neutral_1" or at == "neutral_2":
-				iframes = 1
+				iframes = 20
 				knockback = Vector3(1.0, 1.0,0.0)
 			if at == "neutral_3":
-				iframes = 16
+				iframes = 30
 				knockback = Vector3(2.0, 1.0,0.0)
 			if at == "side_charge":
 				iframes = 16
@@ -534,8 +537,8 @@ func on_hit( y_rot, base_damage, kb_mult, at):
 			#knockback = (total_damage / 50.0 )*Vector3(sign(cos(deg_to_rad(y_rot))) * base_knockback,1.0, 0.0)
 			
 			
-			
-			var knockback_s = (((total_damage / 100 + (total_damage * base_damage)/200) *.28) + 1.8) + kb_mult
+			print(kb_mult)
+			var knockback_s = (((total_damage / 200 + (total_damage * base_damage)/400) *.18) + 1.8) + kb_mult
 			knockback *= knockback_s
 			print(knockback)
 			if (abs(knockback.x) > 1.0):
@@ -545,7 +548,6 @@ func on_hit( y_rot, base_damage, kb_mult, at):
 				animations.play("Hit_Chest")
 				pass
 			for child in hit_part.get_children():
-				print(child)
 				child.restart()
 			print(animations.current_animation)
 			stun = 20
@@ -593,7 +595,9 @@ func _on_flamme_attack_connect(target, y_rot, base_damage, base_knockback, at) -
 func on_enemy_attack_connect(target, y_rot, base_damage, base_knockback, at) -> void:
 	print(iframes, at)
 	if target==name:
-		if not is_shield and iframes <= 0:
+		
+		if not is_shield and iframes <= 0 and animations.current_animation != "Hit_Knockback":
+			
 			on_hit(y_rot, base_damage, base_knockback, at)
 	pass # Replace with function body.
 

@@ -6,6 +6,9 @@ signal plane_entered
 @onready var cam: Camera3D = $Camera3D
 @export var p1: CharacterBody3D
 @export var p2: CharacterBody3D
+@export var death_view: PackedScene
+
+var ko: GPUParticles3D
 
 const SPEED = 1
 # Called when. the node enters the scene tree for the first time.
@@ -30,6 +33,17 @@ func _process(delta: float) -> void:
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	print("tets")
 	plane_entered.emit(body, cam.position)
+	ko = death_view.instantiate()
+	ko.position = body.position
+	ko.transform.basis = ko.transform.basis.rotated(transform.basis.z.normalized(), body.rotation.y)
+	for p: GPUParticles3D in ko.get_children():
+		var mat: ParticleProcessMaterial = p.process_material 
+		mat.gravity = Vector3.DOWN * ko.transform.basis *  5.0
+	var mat = ko.process_material
+	mat.gravity = Vector3.DOWN * ko.transform.basis * 50.0
+	add_child(ko)
+	
+	
 
 
 	pass # Replace with function body.

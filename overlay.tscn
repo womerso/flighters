@@ -1,22 +1,32 @@
 [gd_scene format=3 uid="uid://tkaf3iuing11"]
 
 [ext_resource type="Script" uid="uid://bmgttvpj1n1xu" path="res://overlay.gd" id="1_nv86q"]
+[ext_resource type="PackedScene" uid="uid://d27f0i66uvdvu" path="res://ko_particle.tscn" id="2_42nn7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nh15l"]
 size = Vector3(100, 1, 100)
 
 [node name="overlay" type="Node3D" unique_id=1228735558]
 script = ExtResource("1_nv86q")
+death_view = ExtResource("2_42nn7")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1105035010]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.396, 19.039139)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.396, 19.408653)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=834456425]
 collision_layer = 3
 collision_mask = 3842
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1568416805]
+[node name="Floor" type="CollisionShape3D" parent="Area3D" unique_id=1568416805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.636643, 0)
+shape = SubResource("BoxShape3D_nh15l")
+
+[node name="RightWall" type="CollisionShape3D" parent="Area3D" unique_id=2142886782]
+transform = Transform3D(-4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0, 1, 51.60927, 32.60076, 0)
+shape = SubResource("BoxShape3D_nh15l")
+
+[node name="LeftWall" type="CollisionShape3D" parent="Area3D" unique_id=558615298]
+transform = Transform3D(-4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0, 1, -50.66938, 35.773544, 0)
 shape = SubResource("BoxShape3D_nh15l")
 
 [node name="p1_health" type="Label3D" parent="." unique_id=273576957]

@@ -59,7 +59,7 @@ rockslide = ExtResource("4_5d6cl")
 
 [node name="RockTop" parent="." unique_id=392462468 instance=ExtResource("12_uikx4")]
 
-[node name="Skeleton3D" parent="RockTop/Skinned Mesh 0" parent_id_path=PackedInt32Array(392462468, 1733795939) index="1" unique_id=332754762]
+[node name="Skeleton3D" parent="RockTop/Skinned Mesh 0" parent_id_path=PackedInt32Array(392462468, 1445267340) index="1" unique_id=8395316]
 bones/0/rotation = Quaternion(-0.7071068, 0, 0, 0.7071068)
 bones/1/position = Vector3(1.2306995e-09, 0.04287556, 1.0781101)
 bones/1/rotation = Quaternion(0.9922075, 5.3324204e-08, 8.564396e-08, 0.124596536)
@@ -139,7 +139,7 @@ bones/64/rotation = Quaternion(-0.22870907, -0.18923211, -0.07632211, 0.9518709)
 bones/65/rotation = Quaternion(-0.00013710177, 0.9643066, -0.26478794, -0.00049948756)
 bones/66/rotation = Quaternion(1.5832484e-07, -6.1957e-09, -2.721708e-08, 1)
 
-[node name="lowerarm_r_001" parent="RockTop/Skinned Mesh 0/Skeleton3D" index="0" unique_id=1363757476]
+[node name="lowerarm_r_001" parent="RockTop/Skinned Mesh 0/Skeleton3D" index="0" unique_id=1023192994]
 transform = Transform3D(0.55319124, -0.7488758, 0.36491752, -0.17090055, 0.32671183, 0.9295442, -0.8153357, -0.5765802, 0.05275093, -0.73059887, 1.2755107, 0.28327808)
 
 [node name="sword_box" parent="RockTop/Skinned Mesh 0/Skeleton3D/lowerarm_r_001" index="0" unique_id=489117702 instance=ExtResource("3_irq6r")]
@@ -168,7 +168,7 @@ billboard = true
 _defaults_have_been_set = true
 metadata/_custom_type_script = "uid://dy2p65c3oodp5"
 
-[node name="Hit Cloud" parent="RockTop/Skinned Mesh 0" parent_id_path=PackedInt32Array(392462468, 1733795939) index="2" unique_id=1207940569 instance=ExtResource("10_uikx4")]
+[node name="Hit Cloud" parent="RockTop/Skinned Mesh 0" parent_id_path=PackedInt32Array(392462468, 1445267340) index="2" unique_id=1207940569 instance=ExtResource("10_uikx4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1190174, 0)
 emitting = false
 
