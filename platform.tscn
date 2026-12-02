@@ -1,19 +1,40 @@
 [gd_scene format=3 uid="uid://cxudiews1416i"]
 
 [ext_resource type="Script" uid="uid://b4rs3kgncc1mj" path="res://platform.gd" id="1_mi635"]
+[ext_resource type="Shader" uid="uid://ng1xagjo01it" path="res://semisolid.gdshader" id="2_c1gtx"]
+[ext_resource type="Texture2D" uid="uid://c723xeg5vfjdp" path="res://Textures/plat_mask.png" id="2_ph1ng"]
 [ext_resource type="Script" uid="uid://bfacaqtbfuvq1" path="res://bottom.gd" id="2_s8bxr"]
+[ext_resource type="Texture2D" uid="uid://gyhubtut1wd7" path="res://Textures/ground_normal.png" id="4_7u0im"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oi3di"]
-albedo_color = Color(0.84313726, 0.007843138, 0.007843138, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1gtx"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_ph1ng")
+grow = true
+grow_amount = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0b4ue"]
+render_priority = 0
+next_pass = SubResource("StandardMaterial3D_c1gtx")
+shader = ExtResource("2_c1gtx")
+shader_parameter/noise_tex = ExtResource("4_7u0im")
+shader_parameter/energy_color = Color(0.2, 0.85, 1, 1)
+shader_parameter/emission_strength = 5.10000007599612
+shader_parameter/shimmer_speed = 0.15000000223518
+shader_parameter/noise_scale = 0.80000001192096
+shader_parameter/fresnel_power = 2.2000000253320398
+shader_parameter/fresnel_intensity = 1.8000000268221599
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8yqoa"]
-size = Vector3(4, 0.1, 2)
+size = Vector3(6.6499023, 0.1, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1dc58"]
 size = Vector3(0.5091553, 0.5625, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nh15l"]
-size = Vector3(4, 0.748, 2)
+size = Vector3(6.7285156, 0.748, 2)
 
 [node name="Platform" type="StaticBody3D" unique_id=1021640525 node_paths=PackedStringArray("plat_col", "area")]
 script = ExtResource("1_mi635")
@@ -21,12 +42,13 @@ plat_col = NodePath("Platform")
 area = NodePath("Bottom")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1825655574]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, -0.09863281, -0.27419394, 0)
 layers = 9
-size = Vector3(4, 0.1, 1)
-material = SubResource("StandardMaterial3D_oi3di")
+size = Vector3(6.736328, 0.5, 1)
+material = SubResource("ShaderMaterial_0b4ue")
 
 [node name="Platform" type="CollisionShape3D" parent="." unique_id=1470874282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10620117, 0, 0)
 shape = SubResource("BoxShape3D_8yqoa")
 
 [node name="ledge_grab_left" type="Area3D" parent="." unique_id=1485958188]
@@ -55,7 +77,7 @@ collision_mask = 3842
 script = ExtResource("2_s8bxr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bottom" unique_id=2038167207]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32857507, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08719748, -0.32857507, 0.00012850761)
 shape = SubResource("BoxShape3D_nh15l")
 
 [connection signal="body_exited" from="ledge_grab_left" to="." method="_on_ledge_grab_left_body_exited"]

@@ -65,6 +65,7 @@ var total_damage = 0
 var flame_floor
 var flame_scale = 0.0;
 var lives = 3
+var trail_shader
 @export var flame_effect: PackedScene
 var blink_shader = null
 @export var thrown_sword_scene: PackedScene
@@ -72,6 +73,7 @@ var blink_shader = null
 @onready var sword_hitbox = $"male_body/Skinned Mesh 0/Skeleton3D/BoneAttachment3D/sword_box/sword_box"
 @onready var skin: MeshInstance3D = $"male_body/Skinned Mesh 0/Skeleton3D/Mesh_0_001"
 @export var fire_slash: PackedScene
+@onready var trail: GPUTrail3D = $"male_body/Skinned Mesh 0/Skeleton3D/BoneAttachment3D/sword_box/Sword2/SwordTrail"
 @onready var flame_particle: GPUParticles3D = $male_body/FireParticles
 var prev_input_x = []
 func _ready():
@@ -93,6 +95,7 @@ func _ready():
 		var shader = load("res://charge.gdshader")
 		blink_shader = ShaderMaterial.new()
 		blink_shader.shader = shader
+	trail_shader = trail.process_material
 
 
 func get_anim_state():
@@ -166,8 +169,7 @@ func _physics_process(delta: float) -> void:
 				else:
 					attack_count = 1
 				animations.play("Sword_Regular_%s" % c)
-				slash_effect = fire_slash.instantiate()
-				sword_hitbox.add_child(slash_effect)
+
 			if velocity.x != 0 and 0.0 not in prev_input_x:
 				animations.play("SprintAttack")
 				attacking = true
@@ -495,6 +497,11 @@ func _physics_process(delta: float) -> void:
 		skin.material_overlay = null
 	if iframes > 0:
 		print(iframes)
+		
+	if attacking and trail.length != 30:
+		trail.length = 30
+	elif not attacking and trail.length != 1:
+		trail.length = 1
 
 func land():
 	
@@ -510,7 +517,7 @@ func on_hit( y_rot, base_damage, kb_mult, at):
 			print(kb_mult, " ", at)
 			total_damage+=base_damage * d_scale
 			pivot.rotation_degrees.y = y_rot * -1
-		
+			knockback = Vector3(0,0,0)
 			if at == "up_b":
 				knockback = Vector3(0.0, 1.0,0.0)
 			if at == "side_b":
@@ -528,8 +535,8 @@ func on_hit( y_rot, base_damage, kb_mult, at):
 				iframes = 16
 				knockback = kb_mult * Vector3(2 , 1.0 , 0.0)
 			if at == "up_charge":
-				iframes = 16
-				knockback = kb_mult * Vector3(1.0, 2 , 0.0)
+				iframes = 40
+				knockback = kb_mult * Vector3(0.0, 5.0 , 0.0)
 			if at == "r_neutral_b":
 				iframes = 16
 				knockback = Vector3(1.0, 0.0, 0.0)
@@ -538,7 +545,7 @@ func on_hit( y_rot, base_damage, kb_mult, at):
 			
 			
 			print(kb_mult)
-			var knockback_s = (((total_damage / 200 + (total_damage * base_damage)/400) *.18) + 1.8) + kb_mult
+			var knockback_s = (((total_damage / 200 + (total_damage * base_damage)/200) *.18) + 1.8) + kb_mult
 			knockback *= knockback_s
 			print(knockback)
 			if (abs(knockback.x) > 1.0):
@@ -551,6 +558,14 @@ func on_hit( y_rot, base_damage, kb_mult, at):
 				child.restart()
 			print(animations.current_animation)
 			stun = 20
+			if flame_floor and animations.current_animation != "Throw_Up":
+				pivot.remove_child(flame_floor)
+				flame_floor.queue_free()
+				
+			if attacking and trail.length != 30:
+				trail.length = 30
+			elif not attacking and trail.length != 1:
+				trail.length = 1
 func respawn(pos):
 	print("so we respawining")
 	position = Vector3(0.0, pos.y, 0.0)
@@ -632,6 +647,7 @@ func begin_jump():
 	print(special_lag)
 	is_jumping_b = true
 	pivot.remove_child(flame_floor)
+	flame_floor.queue_free()
 
 
 

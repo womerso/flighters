@@ -39,5 +39,7 @@ shape = SubResource("BoxShape3D_nh15l")
 [node name="rocks" type="GPUParticles3D" parent="." unique_id=1766077388]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2497107, 0)
 amount = 100
+trail_enabled = true
+trail_lifetime = 1.0
 process_material = SubResource("ParticleProcessMaterial_nh15l")
 draw_pass_1 = SubResource("QuadMesh_7b2rf")

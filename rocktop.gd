@@ -36,6 +36,7 @@ var in_special = false
 var is_hanging = false
 var hanging_dir = -1
 var hang_pos: float
+var rock_star: GPUParticles3D
 var iframes = 0
 var attack_type = ""
 var special_lag = 0
@@ -71,6 +72,7 @@ var trail_shader: ShaderMaterial
 var blink_shader = null
 @export var thrown_sword_scene: PackedScene
 @export var rockslide: PackedScene
+@export var rock_spray: PackedScene
 @onready var held_sword :Area3D= $"RockTop/Skinned Mesh 0/Skeleton3D/lowerarm_r_001/sword_box"
 @onready var sword_hitbox = $"RockTop/Skinned Mesh 0/Skeleton3D/lowerarm_r_001/sword_box/sword_box"
 @onready var skin: MeshInstance3D = $"RockTop/Skinned Mesh 0/Skeleton3D/Mesh_0_001"
@@ -217,6 +219,8 @@ func _physics_process(delta: float) -> void:
 			attack_type = "up_b"
 			up_b = true
 			maintain_air = true
+			
+			
 		elif input_dir.x != 0:
 			print("sidb")
 			special_lag = -1
@@ -363,8 +367,11 @@ func _physics_process(delta: float) -> void:
 	
 	if attack_lag > 0:
 		if not midcheck:
+			print("check_mid")
+			print(held_sword.get_overlapping_bodies())
 			for body in held_sword.get_overlapping_bodies():
 					_on_sword_box_body_exited(body)
+					print(body.name)
 			midcheck = true
 		attack_lag-=1
 
@@ -397,7 +404,6 @@ func _physics_process(delta: float) -> void:
 	
 	if in_special and special_type == "UP":
 		attacking = true
-		print(is_jumping_b)
 		if is_jumping_b:
 					velocity.y += JUMP_VELOCITY * 2
 					up_b_vy = velocity.y
@@ -448,6 +454,9 @@ func land():
 	attack_type = ""
 	if not is_hanging:
 		animations.play("Jump_Land")
+	if rock_star:
+		pivot.remove_child(rock_star)
+		rock_star.queue_free()
 
 func on_hit( y_rot, base_damage, base_knockback, at):
 			iframes = 60
@@ -570,6 +579,10 @@ func _on_overlay_plane_entered(body,pos) -> void:
 	pass # Replace with function body.
 func begin_jump():
 	is_jumping_b = true
+	rock_star = rock_spray.instantiate()
+	pivot.add_child(rock_star)
+	await get_tree().process_frame
+	rock_star.spawn_circle(5, 1.0)
 
 
 

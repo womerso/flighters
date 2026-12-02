@@ -1,24 +1,25 @@
 [gd_scene format=3 uid="uid://b4acg2ut3fwwg"]
 
+[ext_resource type="Shader" uid="uid://7nbe42vgfbog" path="res://sky.gdshader" id="3_f2txt"]
 [ext_resource type="PackedScene" uid="uid://xgx2ndsnmgkv" path="res://flamme.tscn" id="4_0b4ue"]
 [ext_resource type="PackedScene" uid="uid://ct1ldfua3xtp5" path="res://Rocktop.tscn" id="4_1ainy"]
 [ext_resource type="PackedScene" uid="uid://tkaf3iuing11" path="res://overlay.tscn" id="4_f2txt"]
+[ext_resource type="Texture2D" uid="uid://cq2cnw2wviws1" path="res://Textures/landscape.png" id="4_km5ld"]
 [ext_resource type="PackedScene" uid="uid://bx8q2jftkp785" path="res://boundary.tscn" id="4_n6hdu"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4r3aq"]
-sky_horizon_color = Color(0.38431373, 0.45490196, 0.54901963, 1)
-sky_curve = 0.06759372
-ground_bottom_color = Color(0.38431373, 0.45490196, 0.54901963, 1)
-ground_horizon_color = Color(0.38431373, 0.45490196, 0.54901963, 1)
-sun_curve = 0.21213196
-energy_multiplier = 0.5
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f2txt"]
+shader = ExtResource("3_f2txt")
+shader_parameter/panorama = ExtResource("4_km5ld")
+shader_parameter/vertical_offset = 0.08800002792999995
 
 [sub_resource type="Sky" id="Sky_xbh0h"]
-sky_material = SubResource("ProceduralSkyMaterial_4r3aq")
+sky_material = SubResource("ShaderMaterial_f2txt")
 
 [sub_resource type="Environment" id="Environment_nh15l"]
 background_mode = 2
 sky = SubResource("Sky_xbh0h")
+sky_custom_fov = 54.9
+sky_rotation = Vector3(0, 1.420698, 0.1134464)
 glow_enabled = true
 glow_bloom = 0.5
 
@@ -58,7 +59,7 @@ transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, -1
 transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 18.007309, -35.90621, 0.025032043)
 
 [node name="Platform" parent="Boundary/Platforms" parent_id_path=PackedInt32Array(879918400, 670145773) index="2" unique_id=1021640525]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00730896, -59.522484, 0.025032043)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00730896, -57.757103, 0.025032043)
 
 [node name="Platform2" parent="Boundary/Platforms" parent_id_path=PackedInt32Array(879918400, 670145773) index="3" unique_id=1660833460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.925691, -62.379677, 0.025032043)

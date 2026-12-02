@@ -33,7 +33,7 @@ transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, -1
 transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 18, 16, 0)
 
 [node name="Platform" parent="Platforms" unique_id=1021640525 instance=ExtResource("1_6wonf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.857196, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.021804, 0)
 
 [node name="Platform2" parent="Platforms" unique_id=1660833460 instance=ExtResource("1_6wonf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.933, 5, 0)
