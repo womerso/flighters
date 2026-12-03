@@ -8,17 +8,34 @@ extends CharacterBody3D
 @onready var hit_part: Node3D = $_impact
 @onready var jump_part: Node3D = $d_jump
 @onready var neutral_attack: Node3D = $RockTop/Neutral
-
+@onready var sfx: Node = $sfx
 const SPEED = 8.08
 const JUMP_VELOCITY = 18#Was 12
 const W_ATTACK_VEL = 23
 const ATTACK_LAG = 20
 const GRAVITY = Vector3(0,-35,0)
 const MAX_JUMP = 2
+const MAX_B = 1
 const HEIGHT_OFFSET = 0.2
 const ROT_SPEED = 2000
-signal attack_connect
 
+const ATTACK_KB_DATA := {
+	"neutral_1":   	[6.0,  0.1,  35.0],
+	"neutral_2":   	[6.5,  0.1,  35.0],
+	"neutral_3":   	[10.0, 1.2, 38.0],
+	"neutral_air": 	[7.0,  0.65, 45.0],
+	"side_b":      	[9.0,  0.9,  32.0],
+	"up_b":        	[11.0, 0.8,  82.0],
+	"r_neutral_b": 	[1.5,  0.05, 60.0], 
+	"side_charge": 	[11.0, 3.1,  36.0],
+	"up_charge":   	[10.5, 1.05, 85.0],
+	"side_tilt": 	[8.5, 0.25, 90.0],
+}
+
+
+
+signal attack_connect
+signal lose
 var midcheck = false
 var hit_ticks = 0
 var proj_sword: Area3D = null
@@ -51,10 +68,12 @@ var double_jump = false
 var combo_window = 0
 var landed =false
 var special_tick = 0
+var b_count = 0
 var neutral_stam = 1
 var special_dir: int
 var side_charge: float = 0
 var needs_respawn = false
+var roll_speed = SPEED * 2
 var is_jumping_b = false
 var respawn_count = 0
 var respawn_pos: Vector3
@@ -70,16 +89,21 @@ var lives = 3
 var trail_shader: ShaderMaterial 
 @export var flame_effect: PackedScene
 var blink_shader = null
+var rs: MeshInstance3D
 @export var thrown_sword_scene: PackedScene
 @export var rockslide: PackedScene
 @export var rock_spray: PackedScene
+@export var rock_sphere: PackedScene
 @onready var held_sword :Area3D= $"RockTop/Skinned Mesh 0/Skeleton3D/lowerarm_r_001/sword_box"
 @onready var sword_hitbox = $"RockTop/Skinned Mesh 0/Skeleton3D/lowerarm_r_001/sword_box/sword_box"
 @onready var skin: MeshInstance3D = $"RockTop/Skinned Mesh 0/Skeleton3D/Mesh_0_001"
 @onready var trail: GPUTrail3D = $"RockTop/Skinned Mesh 0/Skeleton3D/lowerarm_r_001/sword_box/Sword2/HammerTrail2"
 @export var fire_slash: PackedScene
+@onready var pelvis = $"RockTop/Skinned Mesh 0/Skeleton3D/pelvis"
 @onready var clouds: = $"RockTop/Skinned Mesh 0/Hit Cloud"
 var prev_input_x = []
+var outline: StandardMaterial3D
+signal play_new
 func _ready():
 	axis_lock_linear_z = true
 	set_collision_layer_value(2, false)
@@ -94,8 +118,9 @@ func _ready():
 		var unique_mat = current_mat.duplicate() as StandardMaterial3D
 
 		unique_mat.albedo_texture = new_texture
-		skin.material_override = unique_mat
-		
+		skin.set_surface_override_material(0, unique_mat)
+		if skin.material_overlay:
+			outline = skin.material_overlay
 		var shader = load("res://charge.gdshader")
 		blink_shader = ShaderMaterial.new()
 		blink_shader.shader = shader
@@ -112,11 +137,14 @@ func _physics_process(delta: float) -> void:
 		
 	if  is_on_floor() and (jump_count != 0 or (in_special and special_type=="UP")):
 		jump_count = 0
+		
 		jump = false
 		double_jump = false
-
+	if is_on_floor() and not in_special:
+		b_count = 0
 	if Input.is_action_just_pressed("jump_p%d" % player_id) and jump_count < MAX_JUMP and "charge" not in attack_type:
 		jump = true
+		sfx.play("jump")
 		is_hanging=false
 		jump_count+=1
 		print("Play Animation")
@@ -149,14 +177,16 @@ func _physics_process(delta: float) -> void:
 				animations.play("side_attack_enter")
 				attack_type = "side_charge"
 				attack_lag = -1
+				sfx.play("charge")
 			elif abs(input_dir.y) >= 0.3:
 				animations.play("up_smash_charge")
 				attack_type = "up_charge"
 				attack_lag = -1
+				sfx.play("charge")
 			else:
 				
 				animations.play("neutral_attack")
-
+				attack_lag = 24
 			if velocity.x != 0 and 0.0 not in prev_input_x:
 				animations.play("SprintAttack")
 				attacking = true
@@ -166,23 +196,26 @@ func _physics_process(delta: float) -> void:
 				print("TRY")
 				if abs(input_dir.x) >= 0.2:
 					print(input_dir.x)
-					skin.material_overlay = blink_shader
+					skin.material_overlay.next_pass = blink_shader
 					animations.play("side_attack_enter")
 					attack_type = "side_charge"
 					attack_lag = -1
+					sfx.play("charge")
 				elif abs(input_dir.y) >= 0.3:
-					skin.material_overlay = blink_shader
+					skin.material_overlay.next_pass = blink_shader
 					animations.play("up_attack_enter")
 					attack_type = "up_charge"
 					attack_lag = -1
+					sfx.play("charge")
 				else:
 					print("attack")
 					
 					animations.play("neutral_attack")
 					attacking = true
 					attack_type = "neutral_3" 
-					attack_lag = 15
+					attack_lag = 50
 					combo_window = 50
+					print("set lag to : ", attack_lag)
 				
 		else:
 			animations.play("air_neutral")
@@ -195,21 +228,24 @@ func _physics_process(delta: float) -> void:
 			smash_charge += 0.03
 		
 	if Input.is_action_just_released("attack_p%d" % player_id):
+		sfx.play("end_charge")
 		if attack_type == "side_charge":
-			skin.material_overlay = null
+			skin.material_overlay = outline
 			attacking = true
 			animations.play("side_attack_leave")
 			attack_lag = 20
 		if attack_type == "up_charge":
-			skin.material_overlay = null
+			skin.material_overlay = outline
 			attacking = true
 			animations.play("up_attack_leave")
 			attack_lag = 30
 				
-	if Input.is_action_just_pressed("special_p%d" % player_id) and not in_special and landing_lag < 1:
+	if Input.is_action_just_pressed("special_p%d" % player_id) and not in_special and landing_lag < 1 and b_count < MAX_B:
+		print(b_count, " ", MAX_B)
 		in_special = true
 		special_lag = 60
 		idle = false
+		b_count +=1
 		if input_dir.y < -0.2:
 			print("up_b")
 			attacking=true
@@ -219,20 +255,25 @@ func _physics_process(delta: float) -> void:
 			attack_type = "up_b"
 			up_b = true
 			maintain_air = true
-			
+			sfx.play("jump")
+			sfx.play("up_b")
 			
 		elif input_dir.x != 0:
 			print("sidb")
 			special_lag = -1
 			special_type = "SIDE"
 			special_dir = sign(input_dir.x)
-			animations.play("side_b_enter")
+			animations.play("RollEnter")
 			attack_type = "side_b"
+			sfx.play("rocks", 2)
+			rs = rock_sphere.instantiate()
+			pelvis.add_child(rs)
 		else:
 			attacking= true
 			special_type = "N"
 			in_special=true
 			animations.play("Spell_Simple_Enter")
+			sfx.play("rock_cast")
 			moving_rocks = rockslide.instantiate()
 			moving_rocks.dir = sign(sin(pivot.global_rotation.y))
 			neutral_attack.add_child(moving_rocks)
@@ -245,32 +286,32 @@ func _physics_process(delta: float) -> void:
 					child.emitting = true
 	if Input.is_action_just_released("special_p%d" % player_id):
 		print(Input.is_action_just_released("special_p%d" % player_id))
-	if (Input.is_action_just_released("special_p%d" % player_id) or neutral_stam <= 0.0) and in_special :
-		if special_type == "SIDE":
-			animations.play("side_b_leave")
-			pass
+
 	if Input.is_action_pressed("special_p%d" % player_id) and in_special and special_type=="SIDE":
 		velocity.x = 0
-		side_charge +=0.01
+		side_charge +=1
 		
 	if Input.is_action_just_released("special_p%d" % player_id) and in_special and special_type=="SIDE":
-		side_charge = max(1.0, side_charge)
-		velocity.x = side_charge * 100 * special_dir
+		side_charge = clamp(side_charge, 30, 75)
+		velocity.x = SPEED * 3 * special_dir
 		attacking = true
-		special_lag = 30
+		special_lag = side_charge 
 		side_kb = side_charge
 		side_charge = 0
-	if direction  and abs(input_dir.x) > 0.2 and landing_lag <1 and not (in_special and (special_type=="SIDE" or special_type=="UP" )) and not attack_type == "side_charge":
+		attack_type = "side_b"
+	if direction  and abs(input_dir.x) > 0.2 and landing_lag <1 and not (in_special and (special_type=="SIDE" or special_type=="UP" ) ) and not attack_type == "side_charge":
 		
 		var move_dir := transform.basis.x * input_dir.x
-
+		var use_speed = SPEED
+		if animations.current_animation == "RollLoop":
+			use_speed = roll_speed
 		if input_dir.y > .5:
 			if is_hanging:
 				print("end hang")
 				is_hanging = false
 			else:
 				idle = false
-				velocity.x = move_dir.x * SPEED * .5
+				velocity.x = move_dir.x * use_speed * .5
 				crouched = true
 				print("Crouch Walk")
 				animations.play("Crouch_Walk")
@@ -283,7 +324,8 @@ func _physics_process(delta: float) -> void:
 
 			if (is_on_floor() and not attacking):
 				animations.play("Sprint")
-			velocity.x = move_dir.x * SPEED
+				sfx.play("footsteps")
+			velocity.x = move_dir.x * use_speed
 
 		
 			
@@ -302,13 +344,18 @@ func _physics_process(delta: float) -> void:
 				print("end hang")
 				is_hanging = false
 		else:
-			print(input_dir)
 			crouched =true
 			animations.play("Crouch_Idle")
 	else:
 		crouched= false
 		if not (in_special and special_type == "SIDE"):
 			velocity.x = move_toward(velocity.x, 0, SPEED)
+	if in_special and special_type == "SIDE":
+		pivot.rotation.y = 3*PI/2 if input_dir.x < 0 else PI/2
+
+		if input_dir.x != 0:
+			velocity.x = sign(input_dir.x) * abs(velocity.x)
+
 	if input_dir.y > 0 and not is_on_floor():
 			velocity +=  GRAVITY * delta
 	if velocity.x == 0 and not attacking and "charge" not in attack_type:
@@ -321,11 +368,11 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor() and is_hanging:
 		velocity.y = 0
 		jump_count = 0
-		
 	if stun > 0:
 		knockback = knockback.lerp(Vector3.ZERO, delta)
 		velocity = knockback
-	if in_special and special_type == "SIDE":
+	
+	if in_special and special_type == "SIDE" and special_lag < 0:
 		attacking = true
 		velocity.x = lerp(velocity.x, 0.0, delta * 5.0)
 	
@@ -364,22 +411,23 @@ func _physics_process(delta: float) -> void:
 	if in_special and special_type == "N":
 		hit_ticks += 1
 
-	
 	if attack_lag > 0:
+
 		if not midcheck:
-			print("check_mid")
-			print(held_sword.get_overlapping_bodies())
 			for body in held_sword.get_overlapping_bodies():
 					_on_sword_box_body_exited(body)
-					print(body.name)
+
 			midcheck = true
 		attack_lag-=1
-
-	elif attacking and not ( in_special and (special_type == "SIDE" or special_type=="UP" or special_type == "N")) :
-
-		attacking = false
-		attack_type = ""
-		midcheck=false
+	else:
+		if attack_lag == -1 or special_lag > 0:
+			pass
+		else:
+			if attacking:
+				print("Rocktop Ending Attack - attack_lag: ", attack_lag)
+			attacking = false
+			attack_type = ""
+			
 	if combo_window > 0:
 		combo_window-=1
 		attacking = true
@@ -405,16 +453,17 @@ func _physics_process(delta: float) -> void:
 	if in_special and special_type == "UP":
 		attacking = true
 		if is_jumping_b:
-					velocity.y += JUMP_VELOCITY * 2
-					up_b_vy = velocity.y
-					is_jumping_b = false
-					maintain_air = false
+				sfx.play("jump")
+				velocity.y += JUMP_VELOCITY * 1.3
+				up_b_vy = velocity.y
+				is_jumping_b = false
+				maintain_air = false
 					
 	if not attacking:
 		sword_hitbox.disabled = true
 	elif sword_hitbox.disabled:
 		sword_hitbox.disabled = false
-	if stun > 0:
+	if stun > 0 and is_on_floor():
 		stun -=1
 		if not clouds.emitting and not is_on_floor():
 			clouds.emitting = true
@@ -439,10 +488,14 @@ func _physics_process(delta: float) -> void:
 			sword_hitbox.remove_child(child)
 			animations.play("Idle_A")
 
-
+	if rs and animations.current_animation != "RollLoop" and animations.current_animation != "RollEnter":
+		pelvis.remove_child(rs)
+		rs.queue_free()
+		sfx.stop("rocks")
 	if "charge" not in attack_type:
-		skin.material_overlay = null
-
+		skin.material_overlay.next_pass = null
+	if animations.current_animation != "Sprint":
+		sfx.stop("footsteps")
 	if attacking and trail.length != 30:
 		trail.length = 30
 	elif not attacking and trail.length != 1:
@@ -450,6 +503,7 @@ func _physics_process(delta: float) -> void:
 
 func land():
 	print("land")
+	b_count = 0
 	landing_lag = 15
 	attack_type = ""
 	if not is_hanging:
@@ -458,67 +512,73 @@ func land():
 		pivot.remove_child(rock_star)
 		rock_star.queue_free()
 
-func on_hit( y_rot, base_damage, base_knockback, at):
-			iframes = 60
-			
-			total_damage+=base_damage * d_scale
-			pivot.rotation_degrees.y = y_rot * -1
+func on_hit( y_rot, base_damage, kb_mult, at):
+		b_count = 0
+		iframes = 30
+		sfx.play("hit")
+		kb_mult = 1.0
+		print("Kockback: ", kb_mult, " ", at)
+		total_damage+= base_damage * d_scale
+		pivot.rotation_degrees.y = y_rot * -1
+		
+		
+		var attack_data = ATTACK_KB_DATA.get(at, [0,0,0])
+		
+		var base_knockback = attack_data[0]
+		var growth = attack_data[1]
+		var hit_angle = deg_to_rad(attack_data[2])
+		
 
-			if at == "up_b":
-				knockback = Vector3(0.0, 15.0,0.0)
-			if at == "side_b":
-				knockback = base_knockback * Vector3(12.0, 1.0,0.0)
-			if at == "r_neutral_b":
-				knockback = Vector3(0.0, 0.0,0.0)
-				iframes = 8
-			if at == "neutral_1" or at == "neutral_2":
-				iframes = 1
-				knockback = Vector3(2.0, 1.0,0.0)
-			if at == "neutral_3":
-				iframes = 16
-				print("WAHOO")
-				knockback = Vector3(12.0, 3.0,0.0)
-			if at == "side_charge":
-				iframes = 16
-				knockback = base_knockback *Vector3(10 , 2.0 , 0.0)
-			if at == "up_charge":
-				iframes = 16
-				knockback = Vector3(1.0, 10 , 0.0)
-			knockback.x *= sign(cos(deg_to_rad(y_rot))) 
-			#knockback = (total_damage / 50.0 )*Vector3(sign(cos(deg_to_rad(y_rot))) * base_knockback,1.0, 0.0)
-			print(knockback)
-			if (abs(knockback.x) > 1.0):
-				animations.play("Hit_Knockback")
-				pass
-			else:
-				animations.play("Hit_Chest")
-				pass
-			for child in hit_part.get_children():
-				child.restart()
-			stun = 20
+		var tot_knockback= (base_knockback + (total_damage * 0.1 * growth)) * kb_mult
+		var hit_dir = sign(cos(deg_to_rad(y_rot)))
+		
+		knockback = Vector3(
+			cos(hit_angle) * tot_knockback * hit_dir,
+			sin(hit_angle) * tot_knockback,
+			0.0
+		)
+		if (abs(knockback.x) > 1.0):
+			animations.play("Hit_Knockback")
+			pass
+		else:
+			animations.play("Hit_Chest")
+			pass
+		for child in hit_part.get_children():
+			child.restart()
+		stun = 5
+
+			
+		if attacking and trail.length != 30:
+			trail.length = 30
+		elif not attacking and trail.length != 1:
+			trail.length = 1
 func respawn(pos):
-	print("so we respawining")
+	if lives -1 == 0:
+		process_mode=Node.PROCESS_MODE_DISABLED
+		lives-=1
+		visible=false
+		lose.emit()
 	position = Vector3(0.0, pos.y, 0.0)
 	velocity = Vector3.ZERO
 	total_damage = 0
+	iframes = 500
 	lives-=1
+	play_new.emit(lives)
+	b_count = 0
 	pass
 	
 func _on_neutral_hit(body):
-	print(body, " HELLLOOOO")
 	side_kb = 0.0
 	attack_connect.emit(body.name,pivot.rotation_degrees.y, 5 + attack_count, side_kb, attack_type)
 func _on_sword_box_body_exited(body: Node3D) -> void:
-	print(name ," is attempt connect ", body.name)
 	var base_damage = 6.0
 	if attacking:
-		print("connect")
 		if attack_type == "side_b":
+			print("wow a hit")
 			side_kb = side_charge
 			
 		if attack_type == "side_charge" or attack_type == "up_charge":
 			side_kb = smash_charge
-			print(side_kb)
 			base_damage = 10 * side_kb
 		attack_connect.emit(body.name,pivot.rotation_degrees.y, base_damage, side_kb, attack_type)
 	pass # Replace with function body.
@@ -536,7 +596,6 @@ func execute_throw():
 	proj_sword = projectile
 	
 func _on_flamme_attack_connect(target, y_rot, base_damage, base_knockback, at) -> void:
-	print(iframes)
 	if target==name:
 		if not is_shield and iframes <= 0:
 			
@@ -545,23 +604,22 @@ func _on_flamme_attack_connect(target, y_rot, base_damage, base_knockback, at) -
 
 
 func on_enemy_attack_connect(target, y_rot, base_damage, base_knockback, at) -> void:
-	print(iframes)
+	
 	if target==name:
 		if not is_shield and iframes <= 0:
 			on_hit(y_rot, base_damage, base_knockback, at)
 	pass # Replace with function body.
 
 func _on_neutral_body_entered(body: Node3D) -> void:
-	print("oohjooo")
-	attack_connect.emit(body.name,pivot.rotation_degrees.y, 2, 0.1, attack_type)
+	attack_connect.emit(body.name,pivot.rotation_degrees.y, 5, 0.1, attack_type)
 	pass # Replace with function body.
 
 
 func _on_platforms_ledge_grab(body,gposition, dir) -> void:
-	print(sin(pivot.global_rotation.y), " ", dir)
-	if body.name == name and position.y + hitbox.shape.get("height") < gposition.y and not up_b and sin(pivot.global_rotation.y) == dir:
-		print("Attempt Ledge Grab")
+	print(body.name, " ", global_position.y + hitbox.shape.get("height"), " ", gposition.y, " ", sin(pivot.global_rotation.y) , " ", dir, " ", sign(sin(pivot.global_rotation.y)) == sign(dir))
+	if body.name == name and global_position.y + hitbox.shape.get("height") < gposition.y  and sign(sin(pivot.global_rotation.y)) == sign(dir):
 		hang_pos = gposition.y
+		print("hang")
 		velocity.y = 0
 		is_hanging = true
 		hanging_dir = dir 
@@ -571,10 +629,11 @@ func _on_platforms_ledge_grab(body,gposition, dir) -> void:
 
 func _on_overlay_plane_entered(body,pos) -> void:
 	if body.name == name:
-		print("WAHOOOOO")
 		respawn_count = 30
 		respawn_pos = pos
 		needs_respawn = true
+		
+		sfx.play("die")
 	
 	pass # Replace with function body.
 func begin_jump():
@@ -592,10 +651,11 @@ func begin_jump():
 
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	
+
 	if anim_name == "Jump_Start":
 		animations.play("Jump_air")
 	elif anim_name == "Jump_air":
+		b_count = 0
 		animations.play("Jump_Land")
 	elif anim_name == "Up B":
 		animations.play("up_b_air")
@@ -609,5 +669,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	elif "Sword_Regular" in anim_name:
 		for child in sword_hitbox.get_children():
 			sword_hitbox.remove_child(child)
-
+	elif anim_name == "RollEnter":
+		print("hey")
+		animations.play("RollLoop", -1, 2.0)
 	pass # Replace with function body.

@@ -24,8 +24,8 @@ shader_parameter/energy_color = Color(0.2, 0.85, 1, 1)
 shader_parameter/emission_strength = 5.10000007599612
 shader_parameter/shimmer_speed = 0.15000000223518
 shader_parameter/noise_scale = 0.80000001192096
-shader_parameter/fresnel_power = 2.2000000253320398
-shader_parameter/fresnel_intensity = 1.8000000268221599
+shader_parameter/fresnel_power = 2.20000002533204
+shader_parameter/fresnel_intensity = 1.80000002682216
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8yqoa"]
 size = Vector3(6.6499023, 0.1, 2)

@@ -1,0 +1,802 @@
+[gd_scene format=3 uid="uid://caonla4gv2sj7"]
+
+[ext_resource type="Script" uid="uid://cqq5l0hipp1xv" path="res://intro_cutscene.gd" id="1_suuxw"]
+[ext_resource type="PackedScene" uid="uid://xgx2ndsnmgkv" path="res://flamme.tscn" id="2_87rbk"]
+[ext_resource type="Shader" uid="uid://7nbe42vgfbog" path="res://sky.gdshader" id="3_usyqk"]
+[ext_resource type="PackedScene" uid="uid://bx8q2jftkp785" path="res://boundary.tscn" id="5_qyyv5"]
+[ext_resource type="PackedScene" uid="uid://df2nbxf5s6ga8" path="res://rock_spray.tscn" id="5_usyqk"]
+[ext_resource type="PackedScene" uid="uid://ct1ldfua3xtp5" path="res://Rocktop.tscn" id="6_8u21e"]
+[ext_resource type="Texture2D" uid="uid://wo4b2ka4vdx3" path="res://Textures/city night.jpg" id="6_suuxw"]
+[ext_resource type="Texture2D" uid="uid://dw62sqt3k7flf" path="res://Textures/flamme_title.png" id="7_87rbk"]
+[ext_resource type="Texture2D" uid="uid://bvyx3uv2hvp5g" path="res://Textures/rocktop_title.png" id="9_dhk5x"]
+[ext_resource type="Texture2D" uid="uid://18qmxhp2f60e" path="res://Textures/flighters_title.png" id="10_qyyv5"]
+
+[sub_resource type="Animation" id="Animation_7p75p"]
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("view_cam")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -2.9290009, 8.3810005, 2.5099945)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("view_cam:fov")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [35.1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Flamme/male_body/Skinned Mesh 0/Neutral/Fire:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MeshInstance3D")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -3.5, 10.578, 1.145)
+tracks/4/type = "position_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rocktop")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 4.091, 8.381, 0)
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rocktop/rock_spray:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "position_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MeshInstance3D2")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 5.565, 9.165, 1.145)
+tracks/7/type = "position_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("MeshInstance3D3")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 1.357, 12.779, -29.209)
+tracks/8/type = "position_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Flamme")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, -17.652025, 8.237509, 0)
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Flamme/male_body/FireParticles:emitting")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Rocktop:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("MeshInstance3D:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_rvxi5"]
+resource_name = "flamme_intro"
+length = 8.633333
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("view_cam")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.0009999999, 1, -2.9290047, 8.240997, 2.5099792, 0.5666667, 1, -2.9290009, 8.3810005, 2.5099945, 8.1, 1, -2.9290009, 10.961002, 2.5100021)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("view_cam")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.23188655, 0.11218285, 0.026932716, 0.96587694, 0.5666667, 1, 0.08889873, 0.09762524, -0.008755758, 0.99120617, 8.1, 1, 0.09637584, 0.18135794, -0.0178622, 0.9785203)
+tracks/2/type = "animation"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Flamme/male_body/AnimationPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": PackedStringArray("Idle_A", "Sword_Attack", "Spell_Simple_Enter", "Spell_Simple_Shoot"),
+"times": PackedFloat32Array(0, 1.7666667, 3.7, 4.0666666)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Flamme/male_body/Skinned Mesh 0/Neutral/Fire:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.16666667, 4.1, 4.266667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [false, false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("view_cam:fov")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(-0.03333334, 8.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [31.1, 74.4]
+}
+tracks/5/type = "position_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MeshInstance3D")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(7.3333335, 1, -3.5, 10.578, 1.145)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MeshInstance3D")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(7.3333335, 1, 0, 0, 0, 1)
+tracks/7/type = "scale_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("MeshInstance3D")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(1.8620663, 1, 1, 1, 1, 2.0333333, 1, 0, 0, 0, 6.733333, 1, 0, 0, 0, 7.3333335, 1, 0.5, 0.5, 0.5)
+tracks/8/type = "position_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Flamme")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, -3.5629473, 8.237509, 0)
+tracks/9/type = "rotation_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Flamme")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_8u21e"]
+resource_name = "flamme_run"
+length = 1.8666667
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("view_cam")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.100000024, 1, -22.571, 9.072, -4.946)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("view_cam")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0.0333333, 1, 0.08895342, -0.8200442, 0.009820939, 0.5652595)
+tracks/2/type = "position_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Flamme")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -17.652025, 8.237509, 0, 1.7333333, 1, 10, 8.238, 0)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Flamme")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0.03333333, 1, 0, 0, 0, 1)
+tracks/4/type = "animation"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Flamme/male_body/AnimationPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": PackedStringArray("Sprint"),
+"times": PackedFloat32Array(0.03333333)
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Flamme/male_body/FireParticles:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rocktop:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("MeshInstance3D:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.03333336),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "position_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Flamme")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array()
+tracks/9/type = "rotation_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Flamme")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array()
+
+[sub_resource type="Animation" id="Animation_6idgj"]
+resource_name = "pan_up"
+length = 6.8333335
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"new_marker",
+"time": 4.67
+}]
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("view_cam")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.32888126, 3.2421513, 4.640047, 3, 1, -0.32888126, 8.724765, 9.018444, 6.8, 1, -0.32888126, 15.392922, 48.291767)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("view_cam")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, -0.0024446484, 0, 0.999997, 3, 1, 0, -0.0024446486, 0, 0.999997, 6.8, 1, 0, -0.002444649, 0, 0.999997)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rocktop:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MeshInstance3D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_dhk5x"]
+resource_name = "rocktop_intro"
+length = 7.5333333
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("view_cam")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.033333335, 1, 3.799, 8.773, 2.51, 2.1, 1, 3.7989998, 8.773, 2.51)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("view_cam")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(3.3527613e-08, 1, -0.37206894, -0.2345188, -0.044501178, 0.8969868, 2.0666666, 1, 0.3887931, -0.2162083, 0.03448555, 0.89493275)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("view_cam:fov")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3.3527613e-08, 2.1333334, 4.8333335),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [29.2, 21.4, 100.0]
+}
+tracks/3/type = "animation"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rocktop/RockTop/AnimationPlayer")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": PackedStringArray("Idle_A", "Up B"),
+"times": PackedFloat32Array(0.20000002, 3.5666666)
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rocktop/rock_spray")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(4.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [5, 1.0],
+"method": &"spawn_circle"
+}]
+}
+tracks/5/type = "position_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rocktop")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 4.091, 8.381, 0)
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rocktop/rock_spray:emitting")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(5.4666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "position_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("MeshInstance3D2")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(5.8, 1, 5.565, 9.165, 1.145)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("MeshInstance3D2")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(5.8, 1, 0.3690029, -0.08498758, 0.033906605, 0.92491317)
+tracks/9/type = "scale_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("MeshInstance3D2")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(-0.1, 1, 0, 0, 0, 5.633333, 1, 0, 0, 0, 5.8, 1, 1, 1, 1)
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Rocktop:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(-0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_qyyv5"]
+resource_name = "title_splash"
+length = 3.6333334
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("view_cam")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.8210368, 11.820924, -22.177649, 1.3666667, 1, 0.82099915, 11.820999, -23.588013)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("view_cam")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.37251493, 0.032600496, -0.27380732, 0.8861148, 1.3, 1, 0.07406985, -0.03219421, 0.0023924427, 0.9967304)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("view_cam:fov")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.3666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [29.2, 29.2]
+}
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MeshInstance3D3")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(2.3, 1, 1.357, 12.779, -29.209)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MeshInstance3D3")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(2.2666667, 1, 0.3452982, 0, 0, 0.938493)
+tracks/5/type = "scale_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MeshInstance3D3")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(1.8333149, 1, 0, 0, 0, 2.3, 1, 1, 1, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ltqx2"]
+_data = {
+&"RESET": SubResource("Animation_7p75p"),
+&"flamme_intro": SubResource("Animation_rvxi5"),
+&"flamme_run": SubResource("Animation_8u21e"),
+&"pan_up": SubResource("Animation_6idgj"),
+&"rocktop_intro": SubResource("Animation_dhk5x"),
+&"title_splash": SubResource("Animation_qyyv5")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_87rbk"]
+shader = ExtResource("3_usyqk")
+shader_parameter/panorama = ExtResource("6_suuxw")
+shader_parameter/vertical_offset = 2.3749999966682367e-08
+
+[sub_resource type="Sky" id="Sky_usyqk"]
+sky_material = SubResource("ShaderMaterial_87rbk")
+
+[sub_resource type="Environment" id="Environment_dhk5x"]
+background_mode = 2
+sky = SubResource("Sky_usyqk")
+sky_custom_fov = 109.0
+sky_rotation = Vector3(0.3281219, 3.1415927, 0)
+glow_enabled = true
+glow_bloom = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4r3aq"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_87rbk")
+grow = true
+grow_amount = 0.03
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xbh0h"]
+next_pass = SubResource("StandardMaterial3D_4r3aq")
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("7_87rbk")
+
+[sub_resource type="QuadMesh" id="QuadMesh_nh15l"]
+material = SubResource("StandardMaterial3D_xbh0h")
+size = Vector2(5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qyyv5"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("9_dhk5x")
+grow = true
+grow_amount = 0.03
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8u21e"]
+next_pass = SubResource("StandardMaterial3D_qyyv5")
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.24863899, 0.10684142, 3.6098065e-08, 1)
+albedo_texture = ExtResource("9_dhk5x")
+
+[sub_resource type="QuadMesh" id="QuadMesh_6idgj"]
+material = SubResource("StandardMaterial3D_8u21e")
+size = Vector2(5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6idgj"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("10_qyyv5")
+grow = true
+grow_amount = 0.03
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3m3i7"]
+next_pass = SubResource("StandardMaterial3D_6idgj")
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("10_qyyv5")
+
+[sub_resource type="QuadMesh" id="QuadMesh_7p75p"]
+material = SubResource("StandardMaterial3D_3m3i7")
+size = Vector2(5, 1)
+
+[node name="IntroCutscene" type="Node3D" unique_id=200445842]
+script = ExtResource("1_suuxw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=841420743]
+transform = Transform3D(0.73046833, 0, 0.6829466, -0.36583668, 0.84442496, 0.39129275, -0.57669723, -0.53567386, 0.61682564, 3.4629755, 15.284127, 2.2804723)
+visible = false
+shadow_enabled = true
+
+[node name="Flamme" parent="." unique_id=667861679 instance=ExtResource("2_87rbk")]
+transform = Transform3D(1.9999998, 0, 0, 0, 2, 0, 0, 0, 1.9999998, -17.652025, 8.237509, 0)
+visible = false
+collision_layer = 2
+collision_mask = 5
+script = null
+
+[node name="Skeleton3D" parent="Flamme/male_body/Skinned Mesh 0" parent_id_path=PackedInt32Array(667861679, 35373313, 258071070) index="1" unique_id=51637266]
+bones/1/position = Vector3(-0.00080965296, 0.0876517, 0.872684)
+bones/1/rotation = Quaternion(0.7618835, -0.08871482, -0.07498345, 0.63721335)
+bones/3/rotation = Quaternion(0.022764066, 0.00012393334, 0.0002483061, 0.99974084)
+bones/4/rotation = Quaternion(0.0032494005, 0.00033584924, 0.0002255433, 0.9999947)
+bones/5/rotation = Quaternion(-0.59616196, -0.27901372, -0.395335, 0.64066577)
+bones/6/rotation = Quaternion(-0.20022283, 0.7065956, -0.5167901, 0.4399564)
+bones/7/rotation = Quaternion(0.27577245, 0.019027742, 0.0021671213, 0.9610323)
+bones/29/rotation = Quaternion(-0.62288195, 0.21866949, 0.32392114, 0.6776997)
+bones/30/rotation = Quaternion(-0.21989043, -0.71164787, 0.4952401, 0.44714966)
+bones/31/rotation = Quaternion(0.3679641, -0.13702151, 0.054984935, 0.91804373)
+bones/54/rotation = Quaternion(0.24076055, -0.0001747841, -0.0002899395, 0.9705846)
+bones/57/rotation = Quaternion(0.9574186, 0.117378496, -0.014472296, 0.2633674)
+bones/58/rotation = Quaternion(0.20973867, -0.11014811, 0.023762738, 0.9712428)
+bones/59/rotation = Quaternion(-0.50504816, 0.020902695, 0.09553317, 0.85753304)
+bones/62/rotation = Quaternion(0.9909066, -0.1280263, 0.01578533, 0.03826763)
+bones/63/rotation = Quaternion(0.15975857, 0.35282254, -0.061283752, 0.9199118)
+bones/64/rotation = Quaternion(-0.5989099, -0.05342941, -0.16037647, 0.7827718)
+
+[node name="Mesh_0_001" parent="Flamme/male_body/Skinned Mesh 0/Skeleton3D" index="0" unique_id=948301291]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+
+[node name="BoneAttachment3D" parent="Flamme/male_body/Skinned Mesh 0/Skeleton3D" index="1" unique_id=159661750]
+transform = Transform3D(-0.9643751, -0.13968956, 0.22465003, 0.2555245, -0.2720893, 0.92772555, -0.06846886, 0.9520789, 0.29809034, -0.28334597, 0.85071766, -0.16896552)
+
+[node name="Sword2" parent="Flamme/male_body/Skinned Mesh 0/Skeleton3D/BoneAttachment3D/sword_box" parent_id_path=PackedInt32Array(667861679, 1257548223) index="0" unique_id=1257548223]
+transform = Transform3D(0.42892462, 0.42546484, 0.14121975, 0.31432915, -0.42479086, 0.32509917, 0.31962636, -0.15320452, -0.509222, 0, -0.06, 0)
+
+[node name="Fire" parent="Flamme/male_body/Skinned Mesh 0/Neutral" parent_id_path=PackedInt32Array(667861679, 1476862253) index="0" unique_id=39111617]
+transform = Transform3D(0.1, 0, 2.2351747e-09, 0, 0.1, 0, -7.4505824e-10, 0, 0.3, -2.3841858e-07, 0.35966206, 0)
+
+[node name="FireParticles" parent="Flamme/male_body" parent_id_path=PackedInt32Array(667861679, 35373313) index="3" unique_id=1791440466]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, -0.07187605, 0.22966224)
+
+[node name="Boundary" parent="." unique_id=879918400 instance=ExtResource("5_qyyv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 75.50102, 0)
+
+[node name="Branch3" parent="Boundary/Platforms" parent_id_path=PackedInt32Array(879918400, 670145773) index="0" unique_id=2062791181]
+transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, -17.992691, -35.90621, 0.025032043)
+
+[node name="Branch4" parent="Boundary/Platforms" parent_id_path=PackedInt32Array(879918400, 670145773) index="1" unique_id=1061053305]
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 18.007309, -35.90621, 0.025032043)
+
+[node name="Platform" parent="Boundary/Platforms" parent_id_path=PackedInt32Array(879918400, 670145773) index="2" unique_id=1021640525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00730896, -57.757103, 0.025032043)
+
+[node name="Platform2" parent="Boundary/Platforms" parent_id_path=PackedInt32Array(879918400, 670145773) index="3" unique_id=1660833460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.925691, -62.379677, 0.025032043)
+
+[node name="Platform3" parent="Boundary/Platforms" parent_id_path=PackedInt32Array(879918400, 670145773) index="4" unique_id=631030529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.047309, -62.379677, 0.025032043)
+
+[node name="CSGBox3D" parent="Boundary" index="1" unique_id=1663699791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10877991, -71.37685, 0.025032043)
+
+[node name="CollisionShape3D" parent="Boundary" index="2" unique_id=2069380299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2632599, -71.351944, 0.025032043)
+
+[node name="Rocktop" parent="." unique_id=1414134050 instance=ExtResource("6_8u21e")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4.091, 8.381, 0)
+collision_layer = 2
+collision_mask = 5
+script = null
+
+[node name="Skeleton3D" parent="Rocktop/RockTop/Skinned Mesh 0" parent_id_path=PackedInt32Array(1414134050, 392462468, 1150952736) index="1" unique_id=1810295353]
+bones/1/position = Vector3(-0.00056720694, 0.087835774, 0.8719702)
+bones/1/rotation = Quaternion(0.7578898, -0.08890619, -0.07479848, 0.64195335)
+bones/2/rotation = Quaternion(-0.06470256, 3.7357292e-08, -1.5428117e-08, 0.9979046)
+bones/3/rotation = Quaternion(0.00883799, 0.00012410292, 0.00024862864, 0.9999609)
+bones/4/rotation = Quaternion(-0.01153917, 0.0003363084, 0.00022585776, 0.9999334)
+bones/5/rotation = Quaternion(-0.59759474, -0.27778542, -0.39622116, 0.6393158)
+bones/6/position = Vector3(-6.260297e-09, 0.20208466, 1.7880859e-07)
+bones/6/rotation = Quaternion(0.0020973445, 0.61219966, -0.6967627, 0.3738036)
+bones/7/position = Vector3(1.1549317e-07, 0.2965947, -3.455464e-08)
+bones/7/rotation = Quaternion(0.24962904, 0.014510147, 0.003817396, 0.96822536)
+bones/8/rotation = Quaternion(0.10600887, 0.0063757845, -0.025674555, 0.9940133)
+bones/9/rotation = Quaternion(0.49016872, 0.5851389, -0.39700916, 0.5096381)
+bones/10/rotation = Quaternion(0.62322485, 0.012082005, 0.015156502, 0.7818026)
+bones/11/rotation = Quaternion(0.6233299, -0.0038187702, -0.004790196, 0.7819351)
+bones/12/rotation = Quaternion(0.015057111, 0.9998867, -9.768871e-08, 3.3530064e-06)
+bones/14/rotation = Quaternion(0.62283725, 0.025074854, 0.03145529, 0.78131664)
+bones/15/rotation = Quaternion(0.6232885, -0.008121861, -0.01018827, 0.7818834)
+bones/16/rotation = Quaternion(0.065892465, 0.9978268, 1.09168305e-07, 3.5168032e-06)
+bones/17/rotation = Quaternion(0.5141658, 0.51962227, -0.42546892, 0.53348136)
+bones/18/rotation = Quaternion(0.6222054, -0.03993889, -0.010029033, 0.78177035)
+bones/19/rotation = Quaternion(0.6233409, 0.0011539968, 0.0014476547, 0.7819481)
+bones/20/rotation = Quaternion(-0.011897994, 0.99992925, -8.039165e-08, 3.6852853e-06)
+bones/21/rotation = Quaternion(0.43459722, 0.54074955, -0.45562434, 0.55778277)
+bones/22/rotation = Quaternion(0.6233056, 0.006725521, 0.0084372135, 0.78190386)
+bones/23/rotation = Quaternion(0.6233281, 0.004099558, 0.0051425043, 0.7819328)
+bones/24/rotation = Quaternion(0.017088892, 0.99985397, 1.0030591e-07, 3.67308e-06)
+bones/25/rotation = Quaternion(0.3138192, 0.9325652, 0.17654923, 0.025884785)
+bones/26/rotation = Quaternion(0.2404306, 0.022256773, -0.01359132, 0.970316)
+bones/27/rotation = Quaternion(0.6982607, 0.001648472, 0.0022865701, 0.715838)
+bones/28/rotation = Quaternion(0.0056910515, 0.5102447, -0.07209921, 0.8569828)
+bones/29/rotation = Quaternion(-0.624539, 0.21807988, 0.32427582, 0.6761933)
+bones/30/position = Vector3(4.424126e-08, 0.20208469, 1.2554614e-07)
+bones/30/rotation = Quaternion(-0.02670954, -0.629454, 0.6699834, 0.3926788)
+bones/31/position = Vector3(3.0616874e-08, 0.2965944, 1.2858658e-08)
+bones/31/rotation = Quaternion(0.37362325, -0.14661367, 0.058846373, 0.914028)
+bones/32/rotation = Quaternion(0.11670925, 0.0029166276, 0.04477861, 0.9921519)
+bones/33/rotation = Quaternion(0.4901692, -0.5851386, 0.39700937, 0.5096378)
+bones/34/rotation = Quaternion(0.62322456, -0.012081889, -0.015156399, 0.78180283)
+bones/35/rotation = Quaternion(0.62333, 0.0038189676, 0.004790274, 0.781935)
+bones/36/rotation = Quaternion(0.015056947, -0.9998867, 1.07154676e-07, 3.530347e-06)
+bones/37/rotation = Quaternion(0.45364842, -0.5561999, 0.43662986, 0.5424013)
+bones/38/rotation = Quaternion(0.622837, -0.025074955, -0.031455077, 0.7813169)
+bones/39/rotation = Quaternion(0.6232893, 0.008121652, 0.010188028, 0.7818829)
+bones/40/rotation = Quaternion(0.06589254, -0.9978268, -2.322555e-07, 3.5391981e-06)
+bones/41/rotation = Quaternion(0.51416534, -0.51962227, 0.4254694, 0.5334816)
+bones/42/rotation = Quaternion(0.62220585, 0.03993854, 0.010028964, 0.78177)
+bones/43/rotation = Quaternion(0.62334126, -0.0011541473, -0.0014474413, 0.78194773)
+bones/44/rotation = Quaternion(-0.011898063, -0.9999292, -3.4644458e-09, 3.6660522e-06)
+bones/45/rotation = Quaternion(0.43459737, -0.54074967, 0.4556249, 0.55778223)
+bones/46/rotation = Quaternion(0.6233049, -0.00672571, -0.008436897, 0.78190446)
+bones/47/rotation = Quaternion(0.6233285, -0.004099748, -0.0051426175, 0.7819324)
+bones/48/rotation = Quaternion(0.017088769, -0.99985397, -9.752094e-08, 3.6481813e-06)
+bones/49/rotation = Quaternion(-0.31381524, 0.9325666, 0.17654994, -0.02588101)
+bones/50/rotation = Quaternion(0.24043012, -0.022252196, 0.013587572, 0.97031623)
+bones/51/rotation = Quaternion(0.69826066, -0.0016484088, -0.002286677, 0.71583813)
+bones/52/rotation = Quaternion(0.0056904377, -0.51024467, 0.07209892, 0.85698295)
+bones/53/rotation = Quaternion(0.47216967, 1.5146151e-08, -0.016640682, 0.88135064)
+bones/54/rotation = Quaternion(0.2535266, -0.0001749907, -0.00029028812, 0.9673284)
+bones/55/rotation = Quaternion(-0.21099615, -3.2686604e-08, -3.6762877e-08, 0.9774869)
+bones/56/rotation = Quaternion(-0.01626062, 3.671759e-08, -2.5577005e-09, 0.99986786)
+bones/57/position = Vector3(0.08899996, 0.02777068, 0.04602385)
+bones/57/rotation = Quaternion(0.95870805, 0.11752889, -0.014490855, 0.25856513)
+bones/58/position = Vector3(-6.0833216e-08, 0.4066256, 7.629926e-08)
+bones/58/rotation = Quaternion(0.21266575, -0.10985506, 0.02402996, 0.9706326)
+bones/59/position = Vector3(3.643952e-08, 0.43319342, 2.7689145e-08)
+bones/59/rotation = Quaternion(-0.50655234, 0.021097608, 0.09472927, 0.85672987)
+bones/60/rotation = Quaternion(-0.00013713834, 0.9643068, -0.2647874, -0.000499532)
+bones/61/rotation = Quaternion(1.3038517e-08, -3.213811e-08, -6.034016e-10, 1)
+bones/62/position = Vector3(-0.088999994, 0.02777065, 0.0460238)
+bones/62/rotation = Quaternion(0.99101204, -0.12883307, 0.015884813, 0.03232613)
+bones/63/position = Vector3(-2.0425409e-08, 0.4066256, 4.828483e-08)
+bones/63/rotation = Quaternion(0.16111656, 0.35222533, -0.061700344, 0.919876)
+bones/64/position = Vector3(-5.345778e-09, 0.43319348, 7.885176e-09)
+bones/64/rotation = Quaternion(-0.59945023, -0.053973105, -0.16125366, 0.7821405)
+bones/65/rotation = Quaternion(-0.0001370316, 0.9643066, -0.26478794, -0.00049952336)
+bones/66/rotation = Quaternion(1.5459955e-07, -3.5299305e-08, 3.178933e-08, 1)
+
+[node name="lowerarm_r_001" parent="Rocktop/RockTop/Skinned Mesh 0/Skeleton3D" index="0" unique_id=401624760]
+transform = Transform3D(-0.9077798, 0.2915465, 0.30155647, 0.35607576, 0.15566811, 0.92139983, 0.22168806, 0.943805, -0.24512506, -0.2769205, 0.8936826, 0.09066278)
+
+[node name="pelvis" parent="Rocktop/RockTop/Skinned Mesh 0/Skeleton3D" index="2" unique_id=40518480]
+transform = Transform3D(0.9730018, -0.038727924, -0.22752523, 0.0007692501, 0.9863598, -0.16460228, 0.23079644, 0.15998328, 0.95975953, -0.00056720694, 0.8719702, -0.087835774)
+
+[node name="rock_spray" parent="Rocktop" unique_id=1171388321 instance=ExtResource("5_usyqk")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.0021047592, 0.42521524, 0)
+emitting = false
+
+[node name="view_cam" type="Camera3D" parent="." unique_id=904877744]
+transform = Transform3D(0.999988, 0, -0.0048892824, 0, 1, 0, 0.0048892824, 0, 0.999988, -2.9290009, 8.3810005, 2.5099945)
+fov = 35.1
+near = 0.02
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=768859651]
+libraries/ = SubResource("AnimationLibrary_ltqx2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=926231084]
+environment = SubResource("Environment_dhk5x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1535331196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 10.578, 1.145)
+mesh = SubResource("QuadMesh_nh15l")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=609277335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.565, 9.165, 1.145)
+visible = false
+mesh = SubResource("QuadMesh_6idgj")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1287588856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.357, 12.779, -29.209)
+visible = false
+mesh = SubResource("QuadMesh_7p75p")
+
+[editable path="Flamme"]
+[editable path="Flamme/male_body"]
+[editable path="Flamme/male_body/Skinned Mesh 0/Skeleton3D/BoneAttachment3D/sword_box"]
+[editable path="Flamme/_impact"]
+[editable path="Flamme/d_jump"]
+[editable path="Boundary"]
+[editable path="Rocktop"]
+[editable path="Rocktop/RockTop"]
+[editable path="Rocktop/RockTop/Skinned Mesh 0/Skeleton3D/lowerarm_r_001/sword_box"]
+[editable path="Rocktop/_impact"]
+[editable path="Rocktop/d_jump"]

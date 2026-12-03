@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://1mgcmhie3cpi"
+path="res://.godot/imported/Earth Spell Impact 4_s07.wav-ec7cb8ac1e4dd89242324d838c6bff29.sample"
+
+[deps]
+
+source_file="res://Music/Earth Spell Impact 4_s07.wav"
+dest_files=["res://.godot/imported/Earth Spell Impact 4_s07.wav-ec7cb8ac1e4dd89242324d838c6bff29.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

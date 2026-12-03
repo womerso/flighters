@@ -1,6 +1,7 @@
 extends Area3D
 
 @export var death_view: PackedScene
+
 var ko
 var timer = 0
 var stage_offset = 0
@@ -51,6 +52,7 @@ func _on_body_shape_entered(body_rid: RID, body: Node3D, body_shape_index: int, 
 	
 	ko = death_view.instantiate()
 	ko.position = body.position
+	ko.position.x += grav.x * 10
 	print(rotation_deg)
 	ko.rotation.z = deg_to_rad(rotation_deg)
 	for p: GPUParticles3D in ko.get_children():

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cjgk0uuda7en2" path="res://thrown_sword.tscn" id="3_irq6r"]
 [ext_resource type="PackedScene" uid="uid://blcosgqtgjkg4" path="res://rock_slide.tscn" id="4_5d6cl"]
 [ext_resource type="PackedScene" uid="uid://df2nbxf5s6ga8" path="res://rock_spray.tscn" id="4_ixoey"]
+[ext_resource type="PackedScene" uid="uid://clmgfu2omgh3n" path="res://rock_sphere.tscn" id="5_g37y3"]
 [ext_resource type="Shader" uid="uid://bd7548qsqohd8" path="res://GPUTrail-main/shaders/trail.gdshader" id="6_c8ka1"]
 [ext_resource type="ArrayMesh" uid="uid://0h2rdw1arsps" path="res://hammer_mesh.tres" id="7_50doq"]
 [ext_resource type="Shader" uid="uid://bacmssrnqe62x" path="res://GPUTrail-main/shaders/trail_draw_pass.gdshader" id="7_irq6r"]
@@ -13,6 +14,16 @@
 [ext_resource type="PackedScene" uid="uid://bxiqbh73q21uo" path="res://d_jump.tscn" id="9_3acem"]
 [ext_resource type="PackedScene" uid="uid://bc8iwv8nihc8b" path="res://cloud_trail.tscn" id="10_uikx4"]
 [ext_resource type="PackedScene" uid="uid://c36so1b6jxgij" path="res://rock_top_model.tscn" id="12_uikx4"]
+[ext_resource type="Script" uid="uid://coah51nqpyjsp" path="res://sfx.gd" id="15_dd23r"]
+[ext_resource type="AudioStream" uid="uid://cdnpxujrc7p37" path="res://Music/footsteps.ogg" id="15_y1q3w"]
+[ext_resource type="AudioStream" uid="uid://cd2w7x5mdyoy5" path="res://Music/Impact_01_s01.wav" id="17_3acem"]
+[ext_resource type="AudioStream" uid="uid://sflao1tubnj" path="res://Music/rocktop_charge.ogg" id="18_ect2f"]
+[ext_resource type="AudioStream" uid="uid://cmn14131svnde" path="res://Music/rocktop_rocks.ogg" id="18_uipou"]
+[ext_resource type="AudioStream" uid="uid://dvnsg4fykhobm" path="res://Music/rocktop_end_charge.ogg" id="19_fmgl6"]
+[ext_resource type="AudioStream" uid="uid://dco4l2qplvl2w" path="res://Music/rocktop_jump.ogg" id="20_ilwg2"]
+[ext_resource type="AudioStream" uid="uid://1mgcmhie3cpi" path="res://Music/Earth Spell Impact 4_s07.wav" id="21_fmgl6"]
+[ext_resource type="AudioStream" uid="uid://8lmnglqciv8y" path="res://Music/Plant Spell Impact 5_s07.wav" id="22_u4tbs"]
+[ext_resource type="AudioStream" uid="uid://c6s83tg5o5ohx" path="res://Music/Retro Charge Off StereoUP 05_s05.wav" id="24_1o5lp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ixoey"]
 shader = ExtResource("6_c8ka1")
@@ -46,6 +57,12 @@ shader_parameter/flags = 44
 [sub_resource type="QuadMesh" id="QuadMesh_f3ga6"]
 material = SubResource("ShaderMaterial_g37y3")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uwsmy"]
+cull_mode = 1
+shading_mode = 0
+grow = true
+grow_amount = 0.02
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_euapr"]
 radius = 0.46679688
 height = 1.7821884
@@ -58,10 +75,11 @@ animations = NodePath("RockTop/AnimationPlayer")
 thrown_sword_scene = ExtResource("3_irq6r")
 rockslide = ExtResource("4_5d6cl")
 rock_spray = ExtResource("4_ixoey")
+rock_sphere = ExtResource("5_g37y3")
 
 [node name="RockTop" parent="." unique_id=392462468 instance=ExtResource("12_uikx4")]
 
-[node name="Skeleton3D" parent="RockTop/Skinned Mesh 0" parent_id_path=PackedInt32Array(392462468, 1357521274) index="1" unique_id=1620351160]
+[node name="Skeleton3D" parent="RockTop/Skinned Mesh 0" parent_id_path=PackedInt32Array(392462468, 1150952736) index="1" unique_id=1810295353]
 bones/0/rotation = Quaternion(-0.7071068, 0, 0, 0.7071068)
 bones/1/position = Vector3(0.0148925595, 0.047505256, 0.8355279)
 bones/1/rotation = Quaternion(0.75960636, -0.099794656, -0.071809545, 0.6386569)
@@ -141,7 +159,7 @@ bones/64/rotation = Quaternion(-0.7107219, 0.009650446, -0.056985077, 0.7010948)
 bones/65/rotation = Quaternion(-0.00011115181, 0.9767428, -0.21441421, -0.00050553924)
 bones/66/rotation = Quaternion(0.011352573, 5.3883372e-08, -1.6655607e-08, 0.9999356)
 
-[node name="lowerarm_r_001" parent="RockTop/Skinned Mesh 0/Skeleton3D" index="0" unique_id=46269355]
+[node name="lowerarm_r_001" parent="RockTop/Skinned Mesh 0/Skeleton3D" index="0" unique_id=401624760]
 transform = Transform3D(-0.088905066, -0.5091711, -0.8560612, 0.9645763, -0.25832593, 0.053473257, -0.2483699, -0.8209827, 0.5141011, 0.15241641, 1.232006, -0.63164324)
 
 [node name="sword_box" parent="RockTop/Skinned Mesh 0/Skeleton3D/lowerarm_r_001" index="0" unique_id=489117702 instance=ExtResource("3_irq6r")]
@@ -170,7 +188,15 @@ billboard = true
 _defaults_have_been_set = true
 metadata/_custom_type_script = "uid://dy2p65c3oodp5"
 
-[node name="Hit Cloud" parent="RockTop/Skinned Mesh 0" parent_id_path=PackedInt32Array(392462468, 1357521274) index="2" unique_id=1207940569 instance=ExtResource("10_uikx4")]
+[node name="Mesh_0_001" parent="RockTop/Skinned Mesh 0/Skeleton3D" index="1" unique_id=801224838]
+material_overlay = SubResource("StandardMaterial3D_uwsmy")
+
+[node name="pelvis" type="BoneAttachment3D" parent="RockTop/Skinned Mesh 0/Skeleton3D" index="2" unique_id=40518480]
+transform = Transform3D(0.9697688, -0.05988597, -0.23656304, 0.018375114, 0.98458797, -0.17392147, 0.2433326, 0.16431677, 0.95592314, 0.0148925595, 0.8355279, -0.047505256)
+bone_name = "pelvis"
+bone_idx = 1
+
+[node name="Hit Cloud" parent="RockTop/Skinned Mesh 0" parent_id_path=PackedInt32Array(392462468, 1150952736) index="2" unique_id=1207940569 instance=ExtResource("10_uikx4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1190174, 0)
 emitting = false
 
@@ -186,7 +212,39 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 0)
 [node name="d_jump" parent="." unique_id=1646664945 instance=ExtResource("9_3acem")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
+[node name="sfx" type="Node" parent="." unique_id=227877581]
+script = ExtResource("15_dd23r")
+
+[node name="footsteps" type="AudioStreamPlayer3D" parent="sfx" unique_id=343642576]
+stream = ExtResource("15_y1q3w")
+volume_db = 6.59
+
+[node name="hit" type="AudioStreamPlayer3D" parent="sfx" unique_id=675864959]
+stream = ExtResource("17_3acem")
+
+[node name="charge" type="AudioStreamPlayer3D" parent="sfx" unique_id=947460623]
+stream = ExtResource("18_ect2f")
+
+[node name="end_charge" type="AudioStreamPlayer3D" parent="sfx" unique_id=1563933935]
+stream = ExtResource("19_fmgl6")
+
+[node name="jump" type="AudioStreamPlayer3D" parent="sfx" unique_id=936953674]
+stream = ExtResource("20_ilwg2")
+
+[node name="rocks" type="AudioStreamPlayer3D" parent="sfx" unique_id=653736255]
+stream = ExtResource("18_uipou")
+
+[node name="rock_cast" type="AudioStreamPlayer3D" parent="sfx" unique_id=1944299479]
+stream = ExtResource("21_fmgl6")
+
+[node name="up_b" type="AudioStreamPlayer3D" parent="sfx" unique_id=1556447248]
+stream = ExtResource("22_u4tbs")
+
+[node name="die" type="AudioStreamPlayer3D" parent="sfx" unique_id=22232279]
+stream = ExtResource("24_1o5lp")
+
 [connection signal="body_exited" from="RockTop/Skinned Mesh 0/Skeleton3D/lowerarm_r_001/sword_box" to="." method="_on_sword_box_body_exited"]
+[connection signal="animation_finished" from="RockTop/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 
 [editable path="RockTop"]
 [editable path="RockTop/Skinned Mesh 0/Skeleton3D/lowerarm_r_001/sword_box"]

@@ -2,10 +2,32 @@
 
 [ext_resource type="PackedScene" uid="uid://cxudiews1416i" path="res://platform.tscn" id="1_6wonf"]
 [ext_resource type="Script" uid="uid://4pcl3m17lqaq" path="res://platforms.gd" id="1_k4ho8"]
+[ext_resource type="Texture2D" uid="uid://cxqqjmn7o3m3n" path="res://Textures/Cobblestone_Irregular_Floor_001_SD/Cobblestone_Irregular_Floor_001_basecolor.png" id="1_olmrg"]
+[ext_resource type="Texture2D" uid="uid://cdl4is34uab8q" path="res://Textures/Cobblestone_Irregular_Floor_001_SD/Cobblestone_Irregular_Floor_001_ambientOcclusion.png" id="2_jg1h0"]
+[ext_resource type="Texture2D" uid="uid://hflq6vydfxxh" path="res://Textures/Cobblestone_Irregular_Floor_001_SD/Cobblestone_Irregular_Floor_001_height.png" id="3_1w2u3"]
 [ext_resource type="PackedScene" uid="uid://dw5epvtsgu2jd" path="res://branch.tscn" id="3_k4ho8"]
+[ext_resource type="Script" uid="uid://ct43fhu3vjkhh" path="res://solid_ground.gd" id="4_jg1h0"]
+[ext_resource type="Texture2D" uid="uid://b32n2ofte5nct" path="res://Textures/Cobblestone_Irregular_Floor_001_SD/Cobblestone_Irregular_Floor_001_normal.png" id="4_psfmk"]
+[ext_resource type="Texture2D" uid="uid://brrtoix5nx5q2" path="res://Textures/Cobblestone_Irregular_Floor_001_SD/Cobblestone_Irregular_Floor_001_roughness.png" id="5_3g6wq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_olmrg"]
+size = Vector3(1.7443542, 1.8871155, 5.3847656)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eyggb"]
-albedo_color = Color(0.2890193, 0.12731099, 0, 1)
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_olmrg")
+roughness_texture = ExtResource("5_3g6wq")
+normal_enabled = true
+normal_scale = 16.0
+normal_texture = ExtResource("4_psfmk")
+ao_enabled = true
+ao_light_affect = 0.49
+ao_texture = ExtResource("2_jg1h0")
+heightmap_enabled = true
+heightmap_scale = 16.0
+heightmap_texture = ExtResource("3_1w2u3")
+uv1_scale = Vector3(3.16, 3.16, 3.16)
+uv1_offset = Vector3(-0.98, 0, 0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nh15l"]
 size = Vector3(37.16931, 8.094531, 5)
@@ -13,15 +35,6 @@ size = Vector3(37.16931, 8.094531, 5)
 [node name="Boundary" type="StaticBody3D" unique_id=879918400]
 collision_layer = 3
 collision_mask = 3842
-
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1663699791]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11608887, -3.997168, 0)
-size = Vector3(37.453857, 8.144336, 5)
-material = SubResource("StandardMaterial3D_eyggb")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2069380299]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27056885, -3.9722657, 0)
-shape = SubResource("BoxShape3D_nh15l")
 
 [node name="Platforms" type="Node3D" parent="." unique_id=670145773]
 script = ExtResource("1_k4ho8")
@@ -41,4 +54,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.933, 5, 0)
 [node name="Platform3" parent="Platforms" unique_id=631030529 instance=ExtResource("1_6wonf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.04, 5, 0)
 
-[node name="Solid Ground" type="Node3D" parent="." unique_id=766703551]
+[node name="Solid Ground" type="Node3D" parent="Platforms" unique_id=766703551]
+script = ExtResource("4_jg1h0")
+
+[node name="ledge_grab_left" type="Area3D" parent="Platforms/Solid Ground" unique_id=1176958965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.16786, -0.0018173456, 0)
+collision_layer = 8
+collision_mask = 3841
+
+[node name="ledge_grab_left_box" type="CollisionShape3D" parent="Platforms/Solid Ground/ledge_grab_left" unique_id=71520182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1273746, -0.29987776, 0.15270996)
+shape = SubResource("BoxShape3D_olmrg")
+
+[node name="ledge_grab_right" type="Area3D" parent="Platforms/Solid Ground" unique_id=1904205070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9990363, -0.0036346912, 0)
+collision_layer = 8
+collision_mask = 3841
+
+[node name="ledge_grab_right_box" type="CollisionShape3D" parent="Platforms/Solid Ground/ledge_grab_right" unique_id=1063648383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.020582, -0.26067615, 0.20324707)
+shape = SubResource("BoxShape3D_olmrg")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1663699791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11608887, -3.997168, 0)
+size = Vector3(37.453857, 8.144336, 5)
+material = SubResource("StandardMaterial3D_eyggb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2069380299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27056885, -3.9722657, 0)
+shape = SubResource("BoxShape3D_nh15l")
+
+[connection signal="body_exited" from="Platforms/Solid Ground/ledge_grab_left" to="Platforms/Solid Ground" method="_on_ledge_grab_left_body_exited"]
+[connection signal="body_exited" from="Platforms/Solid Ground/ledge_grab_right" to="Platforms/Solid Ground" method="_on_ledge_grab_right_body_exited"]

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://clmgfu2omgh3n"]
+
+[ext_resource type="Shader" uid="uid://dratkj64e7b55" path="res://rock_sphere.gdshader" id="1_p705f"]
+[ext_resource type="ArrayMesh" uid="uid://dhmwbl030xqnh" path="res://Models/verdant_sphere.glb" id="1_q61q1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7cytv"]
+render_priority = 0
+shader = ExtResource("1_p705f")
+
+[node name="RockSphere" type="MeshInstance3D" unique_id=1623038774]
+mesh = ExtResource("1_q61q1")
+surface_material_override/0 = SubResource("ShaderMaterial_7cytv")

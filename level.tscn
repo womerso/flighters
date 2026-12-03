@@ -4,24 +4,65 @@
 [ext_resource type="PackedScene" uid="uid://xgx2ndsnmgkv" path="res://flamme.tscn" id="4_0b4ue"]
 [ext_resource type="PackedScene" uid="uid://ct1ldfua3xtp5" path="res://Rocktop.tscn" id="4_1ainy"]
 [ext_resource type="PackedScene" uid="uid://tkaf3iuing11" path="res://overlay.tscn" id="4_f2txt"]
-[ext_resource type="Texture2D" uid="uid://cq2cnw2wviws1" path="res://Textures/landscape.png" id="4_km5ld"]
+[ext_resource type="Texture2D" uid="uid://wo4b2ka4vdx3" path="res://Textures/city night.jpg" id="4_km5ld"]
 [ext_resource type="PackedScene" uid="uid://bx8q2jftkp785" path="res://boundary.tscn" id="4_n6hdu"]
+[ext_resource type="AudioStream" uid="uid://c51yathk5l03s" path="res://Music/intro_music.wav" id="7_n6hdu"]
+[ext_resource type="Script" uid="uid://7ffappni2f5i" path="res://background_music.gd" id="8_km5ld"]
+[ext_resource type="Script" uid="uid://bqj2jel4xgav8" path="res://tracking_cam.gd" id="9_i2t4f"]
+[ext_resource type="Texture2D" uid="uid://biocnjpwwsutn" path="res://Textures/head_rocktop.png" id="10_8cye3"]
+[ext_resource type="Texture2D" uid="uid://1qw7d0upljy0" path="res://Textures/head_flamme.png" id="11_2orkt"]
+[ext_resource type="Texture2D" uid="uid://cxekfiswx5s8b" path="res://Textures/rocktop_win.png" id="12_8b0r0"]
+[ext_resource type="Texture2D" uid="uid://bkwl6rtv5d6og" path="res://Textures/flamme_win.png" id="13_h6smj"]
+[ext_resource type="Script" uid="uid://b1jq8luorvgbo" path="res://winner_rocktop.gd" id="13_v5j5c"]
+[ext_resource type="Script" uid="uid://hgn4t7110mij" path="res://winner_flamme.gd" id="15_5pxul"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f2txt"]
 shader = ExtResource("3_f2txt")
 shader_parameter/panorama = ExtResource("4_km5ld")
-shader_parameter/vertical_offset = 0.08800002792999995
+shader_parameter/vertical_offset = 2.3749999966682367e-08
 
-[sub_resource type="Sky" id="Sky_xbh0h"]
+[sub_resource type="Sky" id="Sky_2orkt"]
 sky_material = SubResource("ShaderMaterial_f2txt")
 
 [sub_resource type="Environment" id="Environment_nh15l"]
 background_mode = 2
-sky = SubResource("Sky_xbh0h")
-sky_custom_fov = 54.9
-sky_rotation = Vector3(0, 1.420698, 0.1134464)
+sky = SubResource("Sky_2orkt")
+sky_custom_fov = 109.0
+sky_rotation = Vector3(0.3281219, 3.1415927, 0)
 glow_enabled = true
 glow_bloom = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4r3aq"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("12_8b0r0")
+grow = true
+grow_amount = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xbh0h"]
+next_pass = SubResource("StandardMaterial3D_4r3aq")
+transparency = 1
+albedo_texture = ExtResource("12_8b0r0")
+
+[sub_resource type="QuadMesh" id="QuadMesh_nh15l"]
+material = SubResource("StandardMaterial3D_xbh0h")
+size = Vector2(10, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v5j5c"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("13_h6smj")
+grow = true
+grow_amount = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5pxul"]
+next_pass = SubResource("StandardMaterial3D_v5j5c")
+transparency = 1
+albedo_texture = ExtResource("13_h6smj")
+
+[sub_resource type="QuadMesh" id="QuadMesh_fedht"]
+material = SubResource("StandardMaterial3D_5pxul")
+size = Vector2(10, 2)
 
 [node name="Level" type="Node3D" unique_id=1456923665]
 
@@ -46,12 +87,6 @@ environment = SubResource("Environment_nh15l")
 [node name="Boundary" parent="." unique_id=879918400 instance=ExtResource("4_n6hdu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 75.50102, 0)
 
-[node name="CSGBox3D" parent="Boundary" index="0" unique_id=1663699791]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10877991, -71.37685, 0.025032043)
-
-[node name="CollisionShape3D" parent="Boundary" index="1" unique_id=2069380299]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2632599, -71.351944, 0.025032043)
-
 [node name="Branch3" parent="Boundary/Platforms" parent_id_path=PackedInt32Array(879918400, 670145773) index="0" unique_id=2062791181]
 transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, -17.992691, -35.90621, 0.025032043)
 
@@ -67,17 +102,94 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.925691, -62.379677, 0.025
 [node name="Platform3" parent="Boundary/Platforms" parent_id_path=PackedInt32Array(879918400, 670145773) index="4" unique_id=631030529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.047309, -62.379677, 0.025032043)
 
+[node name="Solid Ground" parent="Boundary/Platforms" parent_id_path=PackedInt32Array(879918400, 670145773) index="5" unique_id=766703551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -68.36737, 0)
+
+[node name="CSGBox3D" parent="Boundary" index="1" unique_id=1663699791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10877991, -71.37685, 0.025032043)
+
+[node name="CollisionShape3D" parent="Boundary" index="2" unique_id=2069380299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2632599, -71.351944, 0.025032043)
+
 [node name="Rocktop" parent="." unique_id=962601119 instance=ExtResource("4_1ainy")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4.9009695, 9.865727, 0)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 9.502303, 15.813389, 0)
 collision_layer = 2
 collision_mask = 5
 player_id = 1
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1542914545]
+
+[node name="background_music" type="AudioStreamPlayer3D" parent="." unique_id=474308066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.547833, 0)
+stream = ExtResource("7_n6hdu")
+volume_db = 7.0
+autoplay = true
+script = ExtResource("8_km5ld")
+
+[node name="tracking_cam" type="Camera3D" parent="." unique_id=560542703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3156042, 14.637329, 17.802246)
+script = ExtResource("9_i2t4f")
+
+[node name="p1_health" type="Label3D" parent="tracking_cam" unique_id=249022316]
+transform = Transform3D(1, 0, 0, 0, 0.9999986, -0.0016822518, 0, 0.0016822518, 0.9999986, 8.439483, -8.827057, -14.722832)
+pixel_size = 0.01
+text = "0.0%"
+font_size = 128
+
+[node name="Sprite3D" type="Sprite3D" parent="tracking_cam/p1_health" unique_id=2131416889]
+transform = Transform3D(0.5, 0, 0, 0, 0.49999988, 5.820766e-11, 0, -5.820766e-11, 0.49999988, -1.3654652, -1.0890641, 0.0018322468)
+texture = ExtResource("10_8cye3")
+
+[node name="Sprite3D2" type="Sprite3D" parent="tracking_cam/p1_health" unique_id=1302320393]
+transform = Transform3D(0.5, 0, 0, 0, 0.49999982, 5.820766e-11, 0, -5.820766e-11, 0.49999982, 1.6668072, -1.0890641, 0.0018324852)
+texture = ExtResource("10_8cye3")
+
+[node name="Sprite3D3" type="Sprite3D" parent="tracking_cam/p1_health" unique_id=2053571834]
+transform = Transform3D(0.5, 0, 0, 0, 0.49999982, 5.820766e-11, 0, -5.820766e-11, 0.49999982, 0.17563248, -1.0890641, 0.0018324852)
+texture = ExtResource("10_8cye3")
+
+[node name="p2_health" type="Label3D" parent="tracking_cam" unique_id=1449078550]
+transform = Transform3D(1, 0, 0, 0, 0.9999986, -0.0016822518, 0, 0.0016822518, 0.9999986, -9.326507, -8.826939, -14.722969)
+pixel_size = 0.01
+text = "0.0%
+"
+font_size = 128
+
+[node name="Sprite3D" type="Sprite3D" parent="tracking_cam/p2_health" unique_id=1186389338]
+transform = Transform3D(0.29999998, 0, 0, 0, 0.29999992, 0, 0, 0, 0.29999992, -1.5507383, -1.0890641, 0.0018320084)
+texture = ExtResource("11_2orkt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="tracking_cam/p2_health" unique_id=1066034458]
+transform = Transform3D(0.29999998, 0, 0, 0, 0.29999995, 1.1641532e-10, 0, -1.1641532e-10, 0.29999995, 1.3885689, -1.0890641, 0.0018320084)
+texture = ExtResource("11_2orkt")
+
+[node name="Sprite3D3" type="Sprite3D" parent="tracking_cam/p2_health" unique_id=998958439]
+transform = Transform3D(0.29999998, 0, 0, 0, 0.29999995, 1.1641532e-10, 0, -1.1641532e-10, 0.29999995, -0.14905167, -1.0890641, 0.0018320084)
+texture = ExtResource("11_2orkt")
+
+[node name="Winner_rocktop" type="MeshInstance3D" parent="." unique_id=675221428]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0.49328613, 20.608276, 0)
+visible = false
+mesh = SubResource("QuadMesh_nh15l")
+script = ExtResource("13_v5j5c")
+
+[node name="Winner_flamme" type="MeshInstance3D" parent="." unique_id=1439916255]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0.9841614, 21.110168, 0)
+visible = false
+mesh = SubResource("QuadMesh_fedht")
+script = ExtResource("15_5pxul")
+
 [connection signal="plane_entered" from="overlay" to="Flamme" method="_on_overlay_plane_entered"]
 [connection signal="plane_entered" from="overlay" to="Rocktop" method="_on_overlay_plane_entered"]
 [connection signal="attack_connect" from="Flamme" to="Rocktop" method="_on_flamme_attack_connect"]
+[connection signal="die" from="Flamme" to="Winner_rocktop" method="_on_flamme_die"]
+[connection signal="play_new" from="Flamme" to="background_music" method="_on_flamme_play_new"]
 [connection signal="ledge_grab" from="Boundary/Platforms" to="Flamme" method="_on_platforms_ledge_grab"]
 [connection signal="ledge_grab" from="Boundary/Platforms" to="Rocktop" method="_on_platforms_ledge_grab"]
 [connection signal="attack_connect" from="Rocktop" to="Flamme" method="on_enemy_attack_connect"]
+[connection signal="lose" from="Rocktop" to="Winner_flamme" method="_on_rocktop_lose"]
+[connection signal="play_new" from="Rocktop" to="background_music" method="_on_rocktop_play_new"]
+[connection signal="finished" from="background_music" to="background_music" method="_on_finished"]
 
+[editable path="overlay"]
 [editable path="Boundary"]
